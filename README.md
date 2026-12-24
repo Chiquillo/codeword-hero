@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.2.0
+- **Version:** 0.3.0
 - **Author:** Unknown author
 
 ## Install
@@ -20,8 +20,8 @@ To install from a URL instead, host the folder (or the zip) anywhere static, the
 
 - **Identity** — player, hero, specialization, race, level and XP.
 - **Attributes** — Strength, Agility and Intelligence, each a die (`1d4` → `2d12`) plus a modifier.
-- **Resources** — HP with temp and amulet pools, Mana with a reserve, armor, initiative, target DA.
-- **Skills** — four slots (three skills and an Ultimate) with rank, type, Mana, damage bonus and description. Roll spends the Mana and compares to the target DA.
+- **Grouped stats** — Temp HP / HP / Max HP under Strength (red), Movement / DA / Initiative under Agility (green), Reserve / Mana / Max Mana under Intelligence (blue); armor, amulet HP, target DA and statuses in the adjustments row.
+- **Skills** — four slots (three skills and an Ultimate) with name, rank, type, Mana cost, range and description.
 - **Passives** (levels 2–15), **racial bonuses** (1/5/9/13), **items** and **notes**.
 
 ## Combat engine

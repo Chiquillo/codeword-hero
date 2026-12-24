@@ -88,7 +88,6 @@ class CodewordHeroSheet extends ActorSheet {
       };
     });
     context.skillRows = (this.actor.system.skills || []).map(function (skill, index) {
-      const match = ATTRIBUTES.find(function (attribute) { return attribute.key === skill.attribute; });
       return {
         index: index,
         slot: skill.slot || "Skill " + (index + 1),
@@ -96,9 +95,7 @@ class CodewordHeroSheet extends ActorSheet {
         rank: Number(skill.rank) || 0,
         type: skill.type || "Activation",
         mana: Number(skill.mana) || 0,
-        damage_bonus: Number(skill.damage_bonus) || 0,
-        attribute: skill.attribute || "strength",
-        attributeLabel: match ? match.label : skill.attribute,
+        range: skill.range || "",
         description: skill.description || ""
       };
     });
@@ -107,7 +104,7 @@ class CodewordHeroSheet extends ActorSheet {
 
   activateListeners(html) {
     super.activateListeners(html);
-    html.find(".roll-attack, .roll-skill").on("click", this._onRoll.bind(this));
+    html.find(".roll-attack").on("click", this._onRoll.bind(this));
   }
 
   async _onRoll(event) {
@@ -117,26 +114,11 @@ class CodewordHeroSheet extends ActorSheet {
     const values = system.attributes || {};
     const statuses = system.statuses || {};
 
-    let attributeKey = data.attribute;
-    let damageBonus = 0;
-    let manaCost = 0;
-    let label = "";
-
-    if (data.skill !== undefined) {
-      const skill = (system.skills || [])[Number(data.skill)];
-      if (!skill) return;
-      attributeKey = skill.attribute || "strength";
-      damageBonus = Number(skill.damage_bonus) || 0;
-      manaCost = Number(skill.mana) || 0;
-      label = skill.name || skill.slot || "Skill";
-      if (manaCost > Number((system.mana || {}).value || 0)) {
-        ui.notifications.warn("Not enough Mana for " + label);
-        return;
-      }
-    } else {
-      const attribute = ATTRIBUTES.find(function (item) { return item.key === attributeKey; });
-      label = (attribute ? attribute.label : attributeKey) + " attack";
-    }
+    const attributeKey = data.attribute;
+    const damageBonus = 0;
+    const manaCost = 0;
+    const attribute = ATTRIBUTES.find(function (item) { return item.key === attributeKey; });
+    const label = (attribute ? attribute.label : attributeKey) + " attack";
 
     const entry = values[attributeKey] || {};
     const total = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));

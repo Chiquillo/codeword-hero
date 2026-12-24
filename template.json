@@ -49,8 +49,7 @@
             "rank": 0,
             "type": "Activation",
             "mana": 0,
-            "attribute": "strength",
-            "damage_bonus": 0,
+            "range": "",
             "description": ""
           },
           {
@@ -59,8 +58,7 @@
             "rank": 0,
             "type": "Activation",
             "mana": 0,
-            "attribute": "strength",
-            "damage_bonus": 0,
+            "range": "",
             "description": ""
           },
           {
@@ -69,8 +67,7 @@
             "rank": 0,
             "type": "Activation",
             "mana": 0,
-            "attribute": "strength",
-            "damage_bonus": 0,
+            "range": "",
             "description": ""
           },
           {
@@ -79,8 +76,7 @@
             "rank": 0,
             "type": "Activation",
             "mana": 0,
-            "attribute": "strength",
-            "damage_bonus": 0,
+            "range": "",
             "description": ""
           }
         ],

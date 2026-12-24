@@ -1,7 +1,7 @@
 /* codeword-hero character sheet */
 .codeword-hero.sheet.actor {
-  background: #1a1917;
-  color: #e3e1db;
+  background: #faf9f6;
+  color: #111111;
 }
 
 .codeword-hero.sheet .sheet-header {
@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #3d3b38;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .codeword-hero.sheet .identity {
@@ -27,16 +27,16 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #a09a90;
+  color: #4b5563;
 }
 
 .codeword-hero.sheet .identity input,
 .codeword-hero.sheet .meta input {
   flex: 1;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid #3d3b38;
-  color: #e3e1db;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  color: #111111;
   font-size: 13px;
 }
 
@@ -47,189 +47,238 @@
 }
 
 .codeword-hero.sheet .meta input {
-  width: 50px;
+  width: 56px;
   text-align: right;
-}
-
-.codeword-hero.sheet .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.codeword-hero.sheet .stat {
-  padding: 6px;
-  border: 1px solid #3d3b38;
-  border-radius: 6px;
-  text-align: center;
-  background: #232120;
-}
-
-.codeword-hero.sheet .stat span {
-  display: block;
-  font-size: 18px;
-  color: #e6b450;
-}
-
-.codeword-hero.sheet .stat label {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a09a90;
 }
 
 .codeword-hero.sheet .attributes {
   display: grid;
-  gap: 6px;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
 }
 
 .codeword-hero.sheet .attribute {
-  display: grid;
-  grid-template-columns: 90px 70px 60px 1fr;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border: 1px solid #3d3b38;
-  border-radius: 6px;
-  background: #232120;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+  background: #ffffff;
 }
 
-.codeword-hero.sheet .attribute label {
+.codeword-hero.sheet .attribute.strength {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.codeword-hero.sheet .attribute.agility {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.codeword-hero.sheet .attribute.intelligence {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.codeword-hero.sheet .attribute-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.codeword-hero.sheet .attribute-head h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex: 1;
   font-size: 12px;
-  color: #a09a90;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.codeword-hero.sheet .attribute.strength h3 {
+  color: #b91c1c;
+}
+
+.codeword-hero.sheet .attribute.agility h3 {
+  color: #15803d;
+}
+
+.codeword-hero.sheet .attribute.intelligence h3 {
+  color: #1d4ed8;
+}
+
+.codeword-hero.sheet .attribute-head input[type="text"] {
+  width: 52px;
+}
+
+.codeword-hero.sheet .attribute-head input[type="number"] {
+  width: 44px;
 }
 
 .codeword-hero.sheet .attribute input {
-  background: transparent;
-  border: 1px solid #3d3b38;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
   border-radius: 4px;
-  color: #e3e1db;
+  color: #111111;
   text-align: center;
+  font-size: 12px;
 }
 
-.codeword-hero.sheet .roll-attack,
-.codeword-hero.sheet .roll-skill {
-  padding: 4px 10px;
-  border: 1px solid #e6b450;
-  border-radius: 6px;
-  background: transparent;
-  color: #e6b450;
-  cursor: pointer;
-}
-
-.codeword-hero.sheet .roll-attack:hover,
-.codeword-hero.sheet .roll-skill:hover {
-  background: rgba(230, 180, 80, 0.15);
-}
-
-.codeword-hero.sheet .resources {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.codeword-hero.sheet .resources label {
+.codeword-hero.sheet .stat-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 5px 8px;
-  border: 1px solid #3d3b38;
-  border-radius: 6px;
+  padding: 3px 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
   font-size: 11px;
-  color: #a09a90;
-  background: #232120;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.codeword-hero.sheet .resources input {
-  width: 46px;
-  background: transparent;
-  border: none;
-  color: #e6b450;
+.codeword-hero.sheet .stat-row:first-of-type {
+  border-top: 0;
+}
+
+.codeword-hero.sheet .stat-row input {
+  width: 52px;
   text-align: right;
 }
 
-.codeword-hero.sheet .toggles {
+.codeword-hero.sheet .stat-row .value {
+  font-weight: 700;
+  font-size: 13px;
+  color: #111111;
+}
+
+.codeword-hero.sheet .roll-attack {
+  padding: 3px 8px;
+  border: 1px solid #9a6a2f;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #8a5a1f;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.codeword-hero.sheet .roll-attack:hover {
+  background: #f6ead9;
+}
+
+.codeword-hero.sheet .adjust {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 12px;
-  color: #a09a90;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
   margin-bottom: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.codeword-hero.sheet .adjust label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.codeword-hero.sheet .adjust input[type="number"] {
+  width: 52px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #111111;
+  text-align: right;
+}
+
+.codeword-hero.sheet .adjust .toggle {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .codeword-hero.sheet h3 {
   margin: 10px 0 6px;
+  padding-bottom: 3px;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #a09a90;
-  border-bottom: 1px solid #3d3b38;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-.codeword-hero.sheet .skill {
-  border: 1px solid #3d3b38;
-  border-radius: 6px;
-  padding: 6px;
-  margin-bottom: 6px;
-  background: #232120;
-}
-
-.codeword-hero.sheet .skill-top {
-  display: flex;
-  align-items: center;
+.codeword-hero.sheet .skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
 
+.codeword-hero.sheet .skill {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px;
+  background: #f9fafb;
+}
+
 .codeword-hero.sheet .skill-slot {
+  display: block;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #a09a90;
-  min-width: 62px;
+  color: #6b7280;
 }
 
-.codeword-hero.sheet .skill-top input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid #3d3b38;
-  color: #e3e1db;
+.codeword-hero.sheet .skill input,
+.codeword-hero.sheet .skill select {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #111111;
+  font-size: 12px;
+}
+
+.codeword-hero.sheet .skill > input[type="text"] {
+  width: 100%;
+  margin-top: 2px;
 }
 
 .codeword-hero.sheet .skill-fields {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 6px 0;
-  font-size: 11px;
-  color: #a09a90;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
 }
 
-.codeword-hero.sheet .skill-fields input,
-.codeword-hero.sheet .skill-fields select {
-  width: 48px;
-  background: transparent;
-  border: 1px solid #3d3b38;
-  border-radius: 4px;
-  color: #e3e1db;
-  text-align: center;
+.codeword-hero.sheet .skill-fields label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
 }
 
-.codeword-hero.sheet .skill-fields select {
-  width: auto;
+.codeword-hero.sheet .skill-fields input[type="number"] {
+  width: 44px;
+  text-align: right;
 }
 
-.codeword-hero.sheet .skill > input {
+.codeword-hero.sheet .skill-fields input[type="text"] {
+  flex: 1;
+  min-width: 60px;
+}
+
+.codeword-hero.sheet .skill .skill-desc {
   width: 100%;
-  background: transparent;
-  border: none;
-  border-bottom: 1px dashed #3d3b38;
-  color: #a09a90;
-  font-size: 12px;
+  margin-top: 4px;
 }
 
 .codeword-hero.sheet .lists {
@@ -246,25 +295,27 @@
 }
 
 .codeword-hero.sheet .list-row .level {
-  width: 34px;
+  width: 52px;
   font-size: 10px;
-  color: #a09a90;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
 }
 
 .codeword-hero.sheet .list-row input {
   flex: 1;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid #3d3b38;
-  color: #e3e1db;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  color: #111111;
   font-size: 12px;
 }
 
 .codeword-hero.sheet .notes textarea {
   width: 100%;
-  background: #232120;
-  border: 1px solid #3d3b38;
-  border-radius: 6px;
-  color: #e3e1db;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #111111;
   font-size: 12px;
 }

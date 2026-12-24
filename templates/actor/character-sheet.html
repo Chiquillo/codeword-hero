@@ -12,74 +12,80 @@
     </div>
   </header>
 
-  <section class="stats">
-    <div class="stat"><span>{{stats.maxHp}}</span><label>Max HP</label></div>
-    <div class="stat"><span>{{stats.maxMana}}</span><label>Max Mana</label></div>
-    <div class="stat"><span>{{stats.da}}</span><label>DA</label></div>
-    <div class="stat"><span>{{stats.movement}} ft</span><label>Movement</label></div>
-  </section>
-
   <section class="attributes">
-    {{#each attributeRows as |attribute|}}
-      <div class="attribute">
-        <label>{{attribute.label}}</label>
-        <input type="text" name="system.attributes.{{attribute.key}}.die" value="{{attribute.die}}" />
-        <input type="number" name="system.attributes.{{attribute.key}}.mod" value="{{attribute.mod}}" data-dtype="Number" />
-        <button type="button" class="roll-attack" data-attribute="{{attribute.key}}">Attack</button>
+    <div class="attribute strength">
+      <div class="attribute-head">
+        <h3>Strength</h3>
+        <input type="text" name="system.attributes.strength.die" value="{{attributeRows.[0].die}}" />
+        <input type="number" name="system.attributes.strength.mod" value="{{attributeRows.[0].mod}}" data-dtype="Number" />
+        <button type="button" class="roll-attack" data-attribute="strength">Attack</button>
       </div>
-    {{/each}}
+      <div class="stat-row"><span>Temp HP</span><span><input type="number" name="system.hp.temp" value="{{system.hp.temp}}" data-dtype="Number" /></span></div>
+      <div class="stat-row"><span>HP</span><span><input type="number" name="system.hp.value" value="{{system.hp.value}}" data-dtype="Number" /> / {{stats.maxHp}}</span></div>
+      <div class="stat-row"><span>Max HP</span><span class="value">{{stats.maxHp}}</span></div>
+    </div>
+
+    <div class="attribute agility">
+      <div class="attribute-head">
+        <h3>Agility</h3>
+        <input type="text" name="system.attributes.agility.die" value="{{attributeRows.[1].die}}" />
+        <input type="number" name="system.attributes.agility.mod" value="{{attributeRows.[1].mod}}" data-dtype="Number" />
+        <button type="button" class="roll-attack" data-attribute="agility">Attack</button>
+      </div>
+      <div class="stat-row"><span>Movement</span><span class="value">{{stats.movement}} ft</span></div>
+      <div class="stat-row"><span>DA</span><span class="value">{{stats.da}}</span></div>
+      <div class="stat-row"><span>Initiative</span><span><input type="number" name="system.initiative" value="{{system.initiative}}" data-dtype="Number" /></span></div>
+    </div>
+
+    <div class="attribute intelligence">
+      <div class="attribute-head">
+        <h3>Intelligence</h3>
+        <input type="text" name="system.attributes.intelligence.die" value="{{attributeRows.[2].die}}" />
+        <input type="number" name="system.attributes.intelligence.mod" value="{{attributeRows.[2].mod}}" data-dtype="Number" />
+        <button type="button" class="roll-attack" data-attribute="intelligence">Attack</button>
+      </div>
+      <div class="stat-row"><span>Reserve</span><span><input type="number" name="system.mana.reserve" value="{{system.mana.reserve}}" data-dtype="Number" /></span></div>
+      <div class="stat-row"><span>Mana</span><span><input type="number" name="system.mana.value" value="{{system.mana.value}}" data-dtype="Number" /> / {{stats.maxMana}}</span></div>
+      <div class="stat-row"><span>Max Mana</span><span class="value">{{stats.maxMana}}</span></div>
+    </div>
   </section>
 
-  <section class="resources">
-    <label>HP <input type="number" name="system.hp.value" value="{{system.hp.value}}" data-dtype="Number" /></label>
-    <label>Temp HP <input type="number" name="system.hp.temp" value="{{system.hp.temp}}" data-dtype="Number" /></label>
-    <label>Amulet HP <input type="number" name="system.hp.amulet" value="{{system.hp.amulet}}" data-dtype="Number" /></label>
-    <label>Mana <input type="number" name="system.mana.value" value="{{system.mana.value}}" data-dtype="Number" /></label>
-    <label>Reserve <input type="number" name="system.mana.reserve" value="{{system.mana.reserve}}" data-dtype="Number" /></label>
+  <section class="adjust">
     <label>Armor <input type="number" name="system.armor" value="{{system.armor}}" data-dtype="Number" /></label>
-    <label>Initiative <input type="number" name="system.initiative" value="{{system.initiative}}" data-dtype="Number" /></label>
+    <label>Amulet HP <input type="number" name="system.hp.amulet" value="{{system.hp.amulet}}" data-dtype="Number" /></label>
     <label>Target DA <input type="number" name="system.target_da" value="{{system.target_da}}" data-dtype="Number" /></label>
-  </section>
-
-  <section class="toggles">
-    <label><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
-    <label><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
-    <label><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
-    <label><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
+    <label class="toggle"><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
+    <label class="toggle"><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
+    <label class="toggle"><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
+    <label class="toggle"><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
   </section>
 
   <section class="skills">
     <h3>Skills</h3>
-    {{#each skillRows as |skill|}}
-      <div class="skill">
-        <div class="skill-top">
+    <div class="skill-grid">
+      {{#each skillRows as |skill|}}
+        <div class="skill">
           <span class="skill-slot">{{skill.slot}}</span>
           <input type="text" name="system.skills.{{skill.index}}.name" value="{{skill.name}}" placeholder="Skill name" />
-          <button type="button" class="roll-skill" data-skill="{{skill.index}}">Roll</button>
+          <div class="skill-fields">
+            <label>Rank <input type="number" name="system.skills.{{skill.index}}.rank" value="{{skill.rank}}" data-dtype="Number" /></label>
+            <label>Mana <input type="number" name="system.skills.{{skill.index}}.mana" value="{{skill.mana}}" data-dtype="Number" /></label>
+          </div>
+          <div class="skill-fields">
+            <label>Type
+              <select name="system.skills.{{skill.index}}.type">
+                <option value="Activation" {{#if (eq skill.type "Activation")}}selected{{/if}}>Activation</option>
+                <option value="Attribute" {{#if (eq skill.type "Attribute")}}selected{{/if}}>Attribute</option>
+                <option value="Reaction" {{#if (eq skill.type "Reaction")}}selected{{/if}}>Reaction</option>
+                <option value="Toggle" {{#if (eq skill.type "Toggle")}}selected{{/if}}>Toggle</option>
+              </select>
+            </label>
+            <label>Range <input type="text" name="system.skills.{{skill.index}}.range" value="{{skill.range}}" placeholder="Range" /></label>
+          </div>
+          <input type="text" class="skill-desc" name="system.skills.{{skill.index}}.description" value="{{skill.description}}" placeholder="Description" />
         </div>
-        <div class="skill-fields">
-          <label>Rank <input type="number" name="system.skills.{{skill.index}}.rank" value="{{skill.rank}}" data-dtype="Number" /></label>
-          <label>Mana <input type="number" name="system.skills.{{skill.index}}.mana" value="{{skill.mana}}" data-dtype="Number" /></label>
-          <label>Dmg <input type="number" name="system.skills.{{skill.index}}.damage_bonus" value="{{skill.damage_bonus}}" data-dtype="Number" /></label>
-          <label>Type
-            <select name="system.skills.{{skill.index}}.type">
-              <option value="Activation" {{#if (eq skill.type "Activation")}}selected{{/if}}>Activation</option>
-              <option value="Attribute" {{#if (eq skill.type "Attribute")}}selected{{/if}}>Attribute</option>
-              <option value="Reaction" {{#if (eq skill.type "Reaction")}}selected{{/if}}>Reaction</option>
-              <option value="Toggle" {{#if (eq skill.type "Toggle")}}selected{{/if}}>Toggle</option>
-            </select>
-          </label>
-          <label>Attribute
-            <select name="system.skills.{{skill.index}}.attribute">
-              <option value="strength" {{#if (eq skill.attribute "strength")}}selected{{/if}}>Strength</option>
-              <option value="agility" {{#if (eq skill.attribute "agility")}}selected{{/if}}>Agility</option>
-              <option value="intelligence" {{#if (eq skill.attribute "intelligence")}}selected{{/if}}>Intelligence</option>
-            </select>
-          </label>
-        </div>
-        <input type="text" name="system.skills.{{skill.index}}.description" value="{{skill.description}}" placeholder="Description" />
-      </div>
-    {{/each}}
+      {{/each}}
+    </div>
   </section>
 
   <section class="lists">
@@ -87,7 +93,7 @@
       <h3>Passives</h3>
       {{#each system.passives as |passive index|}}
         <div class="list-row">
-          <span class="level">Lv {{passive.level}}</span>
+          <span class="level">Level {{passive.level}}</span>
           <input type="text" name="system.passives.{{index}}.name" value="{{passive.name}}" placeholder="Passive" />
           <input type="text" name="system.passives.{{index}}.description" value="{{passive.description}}" placeholder="Description" />
         </div>
@@ -97,7 +103,7 @@
       <h3>Racial bonuses</h3>
       {{#each system.racial_bonuses as |bonus index|}}
         <div class="list-row">
-          <span class="level">Lv {{bonus.level}}</span>
+          <span class="level">Level {{bonus.level}}</span>
           <input type="text" name="system.racial_bonuses.{{index}}.name" value="{{bonus.name}}" placeholder="Bonus" />
           <input type="text" name="system.racial_bonuses.{{index}}.description" value="{{bonus.description}}" placeholder="Description" />
         </div>
