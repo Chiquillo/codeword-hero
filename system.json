@@ -9,7 +9,7 @@
   },
   "authors": [
     {
-      "name": "Unknown author"
+      "name": "Chiquillo"
     }
   ],
   "esmodules": [
@@ -25,8 +25,8 @@
       "path": "lang/en.json"
     }
   ],
-  "url": "https://example.com/codeword-hero",
-  "manifest": "https://example.com/codeword-hero/system.json",
-  "download": "https://example.com/codeword-hero/codeword-hero.zip",
+  "url": "https://github.com/Chiquillo/codeword-hero",
+  "manifest": "https://raw.githubusercontent.com/Chiquillo/codeword-hero/main/system.json",
+  "download": "https://github.com/Chiquillo/codeword-hero/releases/latest/download/codeword-hero.zip",
   "readme": "README.md"
 }
