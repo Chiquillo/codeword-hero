@@ -1,0 +1,143 @@
+{
+  "name": "Character",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "concept": {
+      "type": "string",
+      "title": "Concept"
+    },
+    "level": {
+      "type": "number",
+      "title": "Level"
+    },
+    "strength_die": {
+      "type": "string",
+      "title": "Strength die"
+    },
+    "strength_mod": {
+      "type": "number",
+      "title": "Strength modifier"
+    },
+    "agility_die": {
+      "type": "string",
+      "title": "Agility die"
+    },
+    "agility_mod": {
+      "type": "number",
+      "title": "Agility modifier"
+    },
+    "intelligence_die": {
+      "type": "string",
+      "title": "Intelligence die"
+    },
+    "intelligence_mod": {
+      "type": "number",
+      "title": "Intelligence modifier"
+    },
+    "armor": {
+      "type": "number",
+      "title": "Armor score"
+    },
+    "initiative": {
+      "type": "number",
+      "title": "Initiative"
+    },
+    "hp_current": {
+      "type": "number",
+      "title": "Current HP"
+    },
+    "hp_temp": {
+      "type": "number",
+      "title": "Temporary HP"
+    },
+    "mana_current": {
+      "type": "number",
+      "title": "Current Mana"
+    },
+    "mana_reserve": {
+      "type": "number",
+      "title": "Mana reserve"
+    },
+    "vulnerable": {
+      "type": "boolean",
+      "title": "Vulnerable"
+    },
+    "statuses": {
+      "type": "array",
+      "title": "Status effects",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "title": "Skills",
+      "items": {
+        "type": "object"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
