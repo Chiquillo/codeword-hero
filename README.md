@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.3.1
+- **Version:** 0.4.0
 - **Author:** Unknown author
 
 ## Install
@@ -36,7 +36,7 @@ To install from a URL instead, host the folder (or the zip) anywhere static, the
 - **Attack roll** — roll the attribute die, add its modifier, hit if the result meets or beats the target's DA.
 - **Surge** — rolling the highest number on a die rolls it again and adds the result; unlimited.
 - **2d12** — roll both dice and keep the higher result.
-- **Damage** — the attack roll result plus the skill's damage bonus.
+- **Damage** — the attack roll result plus any damage bonus, minus the target's DA.
 - **Overload** — beating the DA by 10 doubles damage, 20 triples it, 30 quadruples it.
 - **Stunned** — DA halved (rounded down), movement 10 ft.
 - **Blinded** — attack rolls halved (rounded down), movement halved.

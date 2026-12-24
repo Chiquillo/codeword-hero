@@ -55,6 +55,8 @@ function deriveStats(system) {
   let da = dieProfile(agility.die).sides + (Number(agility.mod) || 0) + armor;
   if (statuses.stunned) da = Math.floor(da / 2);
 
+  const initiative = Math.floor(dieProfile(agility.die).sides / 2) + (Number(agility.mod) || 0);
+
   let movement = 30 + 5 * (Number(agility.mod) || 0) - 5 * armor;
   if (statuses.snared) {
     movement = 0;
@@ -63,7 +65,13 @@ function deriveStats(system) {
     if (statuses.blinded) movement = Math.floor(movement / 2);
   }
 
-  return { maxHp: maxHp, maxMana: maxMana, da: da, movement: Math.max(0, movement) };
+  return {
+    maxHp: maxHp,
+    maxMana: maxMana,
+    da: da,
+    initiative: initiative,
+    movement: Math.max(0, movement)
+  };
 }
 
 function normalizeSystem(system) {
@@ -167,7 +175,8 @@ class CodewordHeroSheet extends ActorSheet {
     const hit = total >= da;
     const excess = total - da;
     const multiplier = hit ? 1 + Math.floor(Math.max(excess, 0) / 10) : 0;
-    const damage = hit ? (total + damageBonus) * multiplier : 0;
+    const base = Math.max(0, total + damageBonus - da);
+    const damage = hit ? base * multiplier : 0;
 
     const lines = [];
     lines.push("<h3>" + label + "</h3>");
