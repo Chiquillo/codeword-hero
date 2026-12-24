@@ -1,4 +1,7 @@
 const SYSTEM_ID = "codeword-hero";
+const SKILL_SLOTS = ["Skill 1","Skill 2","Skill 3","Ultimate 1"];
+const PASSIVE_LEVELS = [2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+const RACIAL_LEVELS = [1,5,9,13];
 const ATTRIBUTES = [
   { key: "strength", label: "Strength" },
   { key: "agility", label: "Agility" },
@@ -63,6 +66,44 @@ function deriveStats(system) {
   return { maxHp: maxHp, maxMana: maxMana, da: da, movement: Math.max(0, movement) };
 }
 
+function normalizeSystem(system) {
+  const source = system || {};
+  const skills = Array.isArray(source.skills) ? source.skills : [];
+  const passives = Array.isArray(source.passives) ? source.passives : [];
+  const bonuses = Array.isArray(source.racial_bonuses) ? source.racial_bonuses : [];
+
+  source.skills = SKILL_SLOTS.map(function (slot, index) {
+    const entry = skills[index] || {};
+    return {
+      slot: slot,
+      name: entry.name || "",
+      rank: Number(entry.rank) || 0,
+      type: entry.type || "Activation",
+      mana: Number(entry.mana) || 0,
+      range: entry.range || "",
+      description: entry.description || ""
+    };
+  });
+
+  source.passives = PASSIVE_LEVELS.map(function (level) {
+    const entry = passives.find(function (item) { return Number(item && item.level) === level; }) || {};
+    return { level: level, name: entry.name || "", description: entry.description || "" };
+  });
+
+  source.racial_bonuses = RACIAL_LEVELS.map(function (level) {
+    const entry = bonuses.find(function (item) { return Number(item && item.level) === level; }) || {};
+    return { level: level, name: entry.name || "", description: entry.description || "" };
+  });
+
+  if (!Array.isArray(source.items)) source.items = [];
+  if (!source.hp) source.hp = { value: 0, temp: 0, amulet: 0 };
+  if (!source.mana) source.mana = { value: 0, reserve: 0 };
+  if (!source.statuses) source.statuses = { stunned: false, blinded: false, snared: false };
+  if (source.notes === undefined || source.notes === null) source.notes = "";
+
+  return source;
+}
+
 class CodewordHeroSheet extends ActorSheet {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -75,9 +116,9 @@ class CodewordHeroSheet extends ActorSheet {
 
   getData() {
     const context = super.getData();
-    context.system = this.actor.system;
-    context.stats = deriveStats(this.actor.system);
-    const attributes = this.actor.system.attributes || {};
+    context.system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
+    context.stats = deriveStats(context.system);
+    const attributes = context.system.attributes || {};
     context.attributeRows = ATTRIBUTES.map(function (attribute) {
       const entry = attributes[attribute.key] || {};
       return {
@@ -87,7 +128,7 @@ class CodewordHeroSheet extends ActorSheet {
         mod: Number(entry.mod) || 0
       };
     });
-    context.skillRows = (this.actor.system.skills || []).map(function (skill, index) {
+    context.skillRows = (context.system.skills || []).map(function (skill, index) {
       return {
         index: index,
         slot: skill.slot || "Skill " + (index + 1),
@@ -159,4 +200,20 @@ Hooks.once("init", () => {
     makeDefault: true,
     label: "Codeword: Hero"
   });
+});
+
+Hooks.once("ready", async () => {
+  if (!game.user.isGM) return;
+  const updates = [];
+  for (const actor of game.actors) {
+    if (actor.type !== "character") continue;
+    const normalized = normalizeSystem(foundry.utils.deepClone(actor.system));
+    if (JSON.stringify(normalized) !== JSON.stringify(actor.system)) {
+      updates.push({ _id: actor.id, system: normalized });
+    }
+  }
+  if (updates.length) {
+    await Actor.updateDocuments(updates);
+    ui.notifications.info("Codeword: Hero — updated " + updates.length + " character sheet(s) to the current fields.");
+  }
 });
