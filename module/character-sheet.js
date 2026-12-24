@@ -27,13 +27,42 @@ function rollDie(sides) {
 
 function rollAttribute(die, modifier, halve) {
   const profile = dieProfile(die);
+  const dice = [];
   let best = 0;
   for (let i = 0; i < profile.count; i += 1) {
     const rolled = rollDie(profile.sides);
-    if (rolled > best) best = rolled;
+    dice.push(rolled);
+    if (rolled.total > dice[best].total) best = i;
   }
-  const raw = best + (Number(modifier) || 0);
-  return halve ? Math.floor(raw / 2) : raw;
+  const kept = dice[best];
+  const raw = kept.total + (Number(modifier) || 0);
+  return {
+    dice: dice,
+    keptIndex: best,
+    modifier: Number(modifier) || 0,
+    raw: raw,
+    total: halve ? Math.floor(raw / 2) : raw,
+    halved: Boolean(halve),
+    surges: dice.reduce(function (sum, rolled) { return sum + rolled.surges; }, 0)
+  };
+}
+
+function rollBreakdown(roll) {
+  const dice = roll.dice || [];
+  if (!dice.length) return "";
+  const pieces = dice.map(function (die, index) {
+    const base = "d" + die.sides + " " + die.faces.join(" + ") + (die.faces.length > 1 ? " = " + die.total : "");
+    return index === roll.keptIndex ? base : base + " (dropped)";
+  });
+  const modifier = Number(roll.modifier) || 0;
+  const modText = modifier ? (modifier > 0 ? " + " + modifier : " - " + Math.abs(modifier)) : "";
+  const halveText = roll.halved ? " → halved " + roll.total : "";
+  const finalTotal = roll.halved ? roll.raw : roll.total;
+  if (dice.length === 1) {
+    if (!modifier && !roll.halved) return pieces[0];
+    return pieces[0] + modText + " = " + finalTotal + halveText;
+  }
+  return pieces.join(" · ") + " · kept " + (dice[roll.keptIndex] || dice[0]).total + modText + " = " + finalTotal + halveText;
 }
 
 function deriveStats(system) {
@@ -172,7 +201,8 @@ class CodewordHeroSheet extends ActorSheet {
     const label = (attribute ? attribute.label : attributeKey) + " attack";
 
     const entry = values[attributeKey] || {};
-    const total = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
+    const roll = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
+    const total = roll.total;
     const da = Number(system.target_da) || 0;
     const hit = total >= da;
     const excess = total - da;
@@ -182,7 +212,8 @@ class CodewordHeroSheet extends ActorSheet {
 
     const lines = [];
     lines.push("<h3>" + label + "</h3>");
-    lines.push("<p>Roll: <strong>" + total + "</strong>" + (statuses.blinded ? " (halved — blinded)" : "") + "</p>");
+    lines.push("<p>Dice: <strong>" + rollBreakdown(roll) + "</strong></p>");
+    lines.push("<p>Total: <strong>" + total + "</strong>" + (statuses.blinded ? " (halved — blinded)" : "") + "</p>");
     if (hit) {
       lines.push(
         "<p><strong>Hit</strong> vs DA " + da + " · " + damage + " damage" +
