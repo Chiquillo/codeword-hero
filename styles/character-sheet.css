@@ -1,0 +1,135 @@
+/* codeword-hero character sheet */
+.codeword-hero.sheet.actor {
+  background: #1a1917;
+  color: #e3e1db;
+}
+
+.codeword-hero.sheet .sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3d3b38;
+}
+
+.codeword-hero.sheet .sheet-title {
+  font-size: 22px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #e3e1db;
+}
+
+.codeword-hero.sheet .sheet-concept {
+  font-size: 13px;
+  border: none;
+  background: transparent;
+  color: #a09a90;
+}
+
+.codeword-hero.sheet .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.codeword-hero.sheet .stat {
+  padding: 6px;
+  border: 1px solid #3d3b38;
+  border-radius: 6px;
+  text-align: center;
+  background: #232120;
+}
+
+.codeword-hero.sheet .stat span {
+  display: block;
+  font-size: 18px;
+  color: #e6b450;
+}
+
+.codeword-hero.sheet .stat label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a09a90;
+}
+
+.codeword-hero.sheet .attributes {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.codeword-hero.sheet .attribute {
+  display: grid;
+  grid-template-columns: 90px 70px 60px 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid #3d3b38;
+  border-radius: 6px;
+  background: #232120;
+}
+
+.codeword-hero.sheet .attribute label {
+  font-size: 12px;
+  color: #a09a90;
+}
+
+.codeword-hero.sheet .attribute input {
+  background: transparent;
+  border: 1px solid #3d3b38;
+  border-radius: 4px;
+  color: #e3e1db;
+  text-align: center;
+}
+
+.codeword-hero.sheet .roll-attack {
+  padding: 5px 10px;
+  border: 1px solid #e6b450;
+  border-radius: 6px;
+  background: transparent;
+  color: #e6b450;
+  cursor: pointer;
+}
+
+.codeword-hero.sheet .roll-attack:hover {
+  background: rgba(230, 180, 80, 0.15);
+}
+
+.codeword-hero.sheet .resources {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.codeword-hero.sheet .resources label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid #3d3b38;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #a09a90;
+  background: #232120;
+}
+
+.codeword-hero.sheet .resources input {
+  width: 60px;
+  background: transparent;
+  border: none;
+  color: #e6b450;
+  text-align: right;
+}
+
+.codeword-hero.sheet .toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #a09a90;
+}

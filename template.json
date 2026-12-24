@@ -1,0 +1,50 @@
+{
+  "Actor": {
+    "types": [
+      "character"
+    ],
+    "templates": {
+      "character": {
+        "concept": "",
+        "level": 1,
+        "attributes": {
+          "strength": {
+            "die": "1d4",
+            "mod": 0
+          },
+          "agility": {
+            "die": "1d4",
+            "mod": 0
+          },
+          "intelligence": {
+            "die": "1d4",
+            "mod": 0
+          }
+        },
+        "armor": 0,
+        "initiative": 2,
+        "hp": {
+          "value": 20,
+          "temp": 0
+        },
+        "mana": {
+          "value": 20,
+          "reserve": 0
+        },
+        "vulnerable": false,
+        "statuses": {
+          "stunned": false,
+          "blinded": false,
+          "snared": false
+        },
+        "target_da": 4
+      }
+    }
+  },
+  "Item": {
+    "types": [
+      "item"
+    ],
+    "templates": {}
+  }
+}

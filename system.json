@@ -1,0 +1,32 @@
+{
+  "id": "codeword-hero",
+  "title": "Codeword: Hero",
+  "description": "A tactical fantasy roleplaying system built on attribute dice, surges and overload.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "12"
+  },
+  "authors": [
+    {
+      "name": "Unknown author"
+    }
+  ],
+  "esmodules": [
+    "module/character-sheet.js"
+  ],
+  "styles": [
+    "styles/character-sheet.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "url": "https://example.com/codeword-hero",
+  "manifest": "https://example.com/codeword-hero/system.json",
+  "download": "https://example.com/codeword-hero/codeword-hero.zip",
+  "readme": "README.md"
+}
