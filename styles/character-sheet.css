@@ -31,6 +31,7 @@
 }
 
 .codeword-hero.sheet .identity input,
+.codeword-hero.sheet .identity select,
 .codeword-hero.sheet .meta input {
   flex: 1;
   background: #ffffff;
@@ -108,8 +109,13 @@
   color: #1d4ed8;
 }
 
-.codeword-hero.sheet .attribute-head input[type="text"] {
-  width: 52px;
+.codeword-hero.sheet .attribute-head select {
+  width: 58px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #111111;
+  font-size: 12px;
 }
 
 .codeword-hero.sheet .attribute-head input[type="number"] {
@@ -266,8 +272,9 @@
   flex: 1;
 }
 
-.codeword-hero.sheet .skill-fields input[type="number"] {
-  width: 44px;
+.codeword-hero.sheet .skill-fields input[type="number"],
+.codeword-hero.sheet .skill-fields select {
+  width: 48px;
   text-align: right;
 }
 

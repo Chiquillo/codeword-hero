@@ -3,7 +3,14 @@
     <div class="identity">
       <label>Player <input type="text" name="system.player" value="{{system.player}}" /></label>
       <label>Hero <input type="text" name="name" value="{{actor.name}}" /></label>
-      <label>Specialization <input type="text" name="system.specialization" value="{{system.specialization}}" /></label>
+      <label>Specialization
+        <select name="system.specialization">
+          <option value=""></option>
+          {{#each specializations as |spec|}}
+            <option value="{{spec}}" {{#if (eq ../system.specialization spec)}}selected{{/if}}>{{spec}}</option>
+          {{/each}}
+        </select>
+      </label>
       <label>Race <input type="text" name="system.race" value="{{system.race}}" /></label>
     </div>
     <div class="meta">
@@ -15,10 +22,16 @@
   <section class="attributes">
     <div class="attribute strength">
       <div class="attribute-head">
-        <h3>Strength</h3>
-        <input type="text" name="system.attributes.strength.die" value="{{attributeRows.[0].die}}" />
+        <h3>STR</h3>
+        <select name="system.attributes.strength.die">
+          <option value="1d4" {{#if (eq attributeRows.[0].die "1d4")}}selected{{/if}}>1d4</option>
+          <option value="1d6" {{#if (eq attributeRows.[0].die "1d6")}}selected{{/if}}>1d6</option>
+          <option value="1d8" {{#if (eq attributeRows.[0].die "1d8")}}selected{{/if}}>1d8</option>
+          <option value="1d10" {{#if (eq attributeRows.[0].die "1d10")}}selected{{/if}}>1d10</option>
+          <option value="1d12" {{#if (eq attributeRows.[0].die "1d12")}}selected{{/if}}>1d12</option>
+        </select>
         <input type="number" name="system.attributes.strength.mod" value="{{attributeRows.[0].mod}}" data-dtype="Number" />
-        <button type="button" class="roll-attack" data-attribute="strength">Attack</button>
+        <button type="button" class="roll-attack" data-attribute="strength">Roll</button>
       </div>
       <div class="stat-row"><span>Temp HP</span><span><input type="number" name="system.hp.temp" value="{{system.hp.temp}}" data-dtype="Number" /></span></div>
       <div class="stat-row"><span>HP</span><span><input type="number" name="system.hp.value" value="{{system.hp.value}}" data-dtype="Number" /> / {{stats.maxHp}}</span></div>
@@ -27,10 +40,16 @@
 
     <div class="attribute agility">
       <div class="attribute-head">
-        <h3>Agility</h3>
-        <input type="text" name="system.attributes.agility.die" value="{{attributeRows.[1].die}}" />
+        <h3>AGI</h3>
+        <select name="system.attributes.agility.die">
+          <option value="1d4" {{#if (eq attributeRows.[1].die "1d4")}}selected{{/if}}>1d4</option>
+          <option value="1d6" {{#if (eq attributeRows.[1].die "1d6")}}selected{{/if}}>1d6</option>
+          <option value="1d8" {{#if (eq attributeRows.[1].die "1d8")}}selected{{/if}}>1d8</option>
+          <option value="1d10" {{#if (eq attributeRows.[1].die "1d10")}}selected{{/if}}>1d10</option>
+          <option value="1d12" {{#if (eq attributeRows.[1].die "1d12")}}selected{{/if}}>1d12</option>
+        </select>
         <input type="number" name="system.attributes.agility.mod" value="{{attributeRows.[1].mod}}" data-dtype="Number" />
-        <button type="button" class="roll-attack" data-attribute="agility">Attack</button>
+        <button type="button" class="roll-attack" data-attribute="agility">Roll</button>
       </div>
       <div class="stat-row"><span>Movement</span><span class="value">{{stats.movement}} ft</span></div>
       <div class="stat-row"><span>DA</span><span class="value">{{stats.da}}</span></div>
@@ -39,10 +58,16 @@
 
     <div class="attribute intelligence">
       <div class="attribute-head">
-        <h3>Intelligence</h3>
-        <input type="text" name="system.attributes.intelligence.die" value="{{attributeRows.[2].die}}" />
+        <h3>INT</h3>
+        <select name="system.attributes.intelligence.die">
+          <option value="1d4" {{#if (eq attributeRows.[2].die "1d4")}}selected{{/if}}>1d4</option>
+          <option value="1d6" {{#if (eq attributeRows.[2].die "1d6")}}selected{{/if}}>1d6</option>
+          <option value="1d8" {{#if (eq attributeRows.[2].die "1d8")}}selected{{/if}}>1d8</option>
+          <option value="1d10" {{#if (eq attributeRows.[2].die "1d10")}}selected{{/if}}>1d10</option>
+          <option value="1d12" {{#if (eq attributeRows.[2].die "1d12")}}selected{{/if}}>1d12</option>
+        </select>
         <input type="number" name="system.attributes.intelligence.mod" value="{{attributeRows.[2].mod}}" data-dtype="Number" />
-        <button type="button" class="roll-attack" data-attribute="intelligence">Attack</button>
+        <button type="button" class="roll-attack" data-attribute="intelligence">Roll</button>
       </div>
       <div class="stat-row"><span>Reserve</span><span><input type="number" name="system.mana.reserve" value="{{system.mana.reserve}}" data-dtype="Number" /></span></div>
       <div class="stat-row"><span>Mana</span><span><input type="number" name="system.mana.value" value="{{system.mana.value}}" data-dtype="Number" /> / {{stats.maxMana}}</span></div>
@@ -68,7 +93,15 @@
           <span class="skill-slot">{{skill.slot}}</span>
           <input type="text" name="system.skills.{{skill.index}}.name" value="{{skill.name}}" placeholder="Skill name" />
           <div class="skill-fields">
-            <label>Rank <input type="number" name="system.skills.{{skill.index}}.rank" value="{{skill.rank}}" data-dtype="Number" /></label>
+            <label>Rank
+              <select name="system.skills.{{skill.index}}.rank" data-dtype="Number">
+                <option value="0" {{#if (eq skill.rank 0)}}selected{{/if}}>0</option>
+                <option value="1" {{#if (eq skill.rank 1)}}selected{{/if}}>1</option>
+                <option value="2" {{#if (eq skill.rank 2)}}selected{{/if}}>2</option>
+                <option value="3" {{#if (eq skill.rank 3)}}selected{{/if}}>3</option>
+                <option value="4" {{#if (eq skill.rank 4)}}selected{{/if}}>4</option>
+              </select>
+            </label>
             <label>Mana <input type="number" name="system.skills.{{skill.index}}.mana" value="{{skill.mana}}" data-dtype="Number" /></label>
           </div>
           <div class="skill-fields">

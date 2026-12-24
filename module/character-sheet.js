@@ -2,10 +2,11 @@ const SYSTEM_ID = "codeword-hero";
 const SKILL_SLOTS = ["Skill 1","Skill 2","Skill 3","Ultimate 1"];
 const PASSIVE_LEVELS = [2,3,4,5,6,7,8,9,10,11,12,13,14,15];
 const RACIAL_LEVELS = [1,5,9,13];
+const SPECIALIZATIONS = ["Assassin","Astrologer","Blade","Bloodseeker","Brawler","Divine","Dragon","Herbalist","Heretic","Investigator","Magus","Musician","Painter","Phoenix","Protector","Psychic","Rain Dancer","Shadow","Shaman","Summoner","Tactician","Vanguard"];
 const ATTRIBUTES = [
-  { key: "strength", label: "Strength" },
-  { key: "agility", label: "Agility" },
-  { key: "intelligence", label: "Intelligence" }
+  { key: "strength", label: "STR" },
+  { key: "agility", label: "AGI" },
+  { key: "intelligence", label: "INT" }
 ];
 
 function dieProfile(label) {
@@ -136,6 +137,7 @@ class CodewordHeroSheet extends ActorSheet {
         mod: Number(entry.mod) || 0
       };
     });
+    context.specializations = SPECIALIZATIONS;
     context.skillRows = (context.system.skills || []).map(function (skill, index) {
       return {
         index: index,
