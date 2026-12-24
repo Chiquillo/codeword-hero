@@ -5,8 +5,11 @@
     ],
     "templates": {
       "character": {
-        "concept": "",
+        "player": "",
+        "specialization": "",
+        "race": "",
         "level": 1,
+        "xp": 0,
         "attributes": {
           "strength": {
             "die": "1d4",
@@ -25,7 +28,8 @@
         "initiative": 2,
         "hp": {
           "value": 20,
-          "temp": 0
+          "temp": 0,
+          "amulet": 0
         },
         "mana": {
           "value": 20,
@@ -37,7 +41,145 @@
           "blinded": false,
           "snared": false
         },
-        "target_da": 4
+        "target_da": 4,
+        "skills": [
+          {
+            "slot": "Skill 1",
+            "name": "",
+            "rank": 0,
+            "type": "Activation",
+            "mana": 0,
+            "attribute": "strength",
+            "damage_bonus": 0,
+            "description": ""
+          },
+          {
+            "slot": "Skill 2",
+            "name": "",
+            "rank": 0,
+            "type": "Activation",
+            "mana": 0,
+            "attribute": "strength",
+            "damage_bonus": 0,
+            "description": ""
+          },
+          {
+            "slot": "Skill 3",
+            "name": "",
+            "rank": 0,
+            "type": "Activation",
+            "mana": 0,
+            "attribute": "strength",
+            "damage_bonus": 0,
+            "description": ""
+          },
+          {
+            "slot": "Ultimate 1",
+            "name": "",
+            "rank": 0,
+            "type": "Activation",
+            "mana": 0,
+            "attribute": "strength",
+            "damage_bonus": 0,
+            "description": ""
+          }
+        ],
+        "passives": [
+          {
+            "level": 2,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 3,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 4,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 5,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 6,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 7,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 8,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 9,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 10,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 11,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 12,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 13,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 14,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 15,
+            "name": "",
+            "description": ""
+          }
+        ],
+        "racial_bonuses": [
+          {
+            "level": 1,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 5,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 9,
+            "name": "",
+            "description": ""
+          },
+          {
+            "level": 13,
+            "name": "",
+            "description": ""
+          }
+        ],
+        "items": [],
+        "notes": ""
       }
     }
   },

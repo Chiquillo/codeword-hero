@@ -38,10 +38,12 @@ function deriveStats(system) {
   const agility = attributes.agility || {};
   const intelligence = attributes.intelligence || {};
   const armor = Number(system.armor) || 0;
-  const reserve = Number((system.mana || {}).reserve) || 0;
+  const hp = system.hp || {};
+  const mana = system.mana || {};
+  const reserve = Number(mana.reserve) || 0;
   const statuses = system.statuses || {};
 
-  const maxHp = 5 * dieProfile(strength.die).sides + 15 * (Number(strength.mod) || 0);
+  const maxHp = 5 * dieProfile(strength.die).sides + 15 * (Number(strength.mod) || 0) + (Number(hp.amulet) || 0);
   const maxMana = Math.max(
     0,
     5 * dieProfile(intelligence.die).sides + 10 * (Number(intelligence.mod) || 0) - reserve
@@ -66,8 +68,8 @@ class CodewordHeroSheet extends ActorSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: [SYSTEM_ID, "sheet", "actor", "character"],
       template: "systems/" + SYSTEM_ID + "/templates/actor/character-sheet.html",
-      width: 640,
-      height: 720
+      width: 720,
+      height: 780
     });
   }
 
@@ -85,31 +87,68 @@ class CodewordHeroSheet extends ActorSheet {
         mod: Number(entry.mod) || 0
       };
     });
+    context.skillRows = (this.actor.system.skills || []).map(function (skill, index) {
+      const match = ATTRIBUTES.find(function (attribute) { return attribute.key === skill.attribute; });
+      return {
+        index: index,
+        slot: skill.slot || "Skill " + (index + 1),
+        name: skill.name || "",
+        rank: Number(skill.rank) || 0,
+        type: skill.type || "Activation",
+        mana: Number(skill.mana) || 0,
+        damage_bonus: Number(skill.damage_bonus) || 0,
+        attribute: skill.attribute || "strength",
+        attributeLabel: match ? match.label : skill.attribute,
+        description: skill.description || ""
+      };
+    });
     return context;
   }
 
   activateListeners(html) {
     super.activateListeners(html);
-    html.find(".roll-attack").on("click", this._onAttack.bind(this));
+    html.find(".roll-attack, .roll-skill").on("click", this._onRoll.bind(this));
   }
 
-  async _onAttack(event) {
+  async _onRoll(event) {
     event.preventDefault();
-    const key = event.currentTarget.dataset.attribute;
+    const data = event.currentTarget.dataset;
     const system = this.actor.system;
-    const entry = (system.attributes || {})[key] || {};
-    const halved = Boolean(system.statuses && system.statuses.blinded);
-    const total = rollAttribute(entry.die || "1d4", entry.mod, halved);
+    const values = system.attributes || {};
+    const statuses = system.statuses || {};
+
+    let attributeKey = data.attribute;
+    let damageBonus = 0;
+    let manaCost = 0;
+    let label = "";
+
+    if (data.skill !== undefined) {
+      const skill = (system.skills || [])[Number(data.skill)];
+      if (!skill) return;
+      attributeKey = skill.attribute || "strength";
+      damageBonus = Number(skill.damage_bonus) || 0;
+      manaCost = Number(skill.mana) || 0;
+      label = skill.name || skill.slot || "Skill";
+      if (manaCost > Number((system.mana || {}).value || 0)) {
+        ui.notifications.warn("Not enough Mana for " + label);
+        return;
+      }
+    } else {
+      const attribute = ATTRIBUTES.find(function (item) { return item.key === attributeKey; });
+      label = (attribute ? attribute.label : attributeKey) + " attack";
+    }
+
+    const entry = values[attributeKey] || {};
+    const total = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
     const da = Number(system.target_da) || 0;
     const hit = total >= da;
     const excess = total - da;
     const multiplier = hit ? 1 + Math.floor(Math.max(excess, 0) / 10) : 0;
-    const damage = hit ? total * multiplier : 0;
-    const attribute = ATTRIBUTES.find(function (item) { return item.key === key; });
+    const damage = hit ? (total + damageBonus) * multiplier : 0;
 
     const lines = [];
-    lines.push("<h3>" + (attribute ? attribute.label : key) + " attack</h3>");
-    lines.push("<p>Roll: <strong>" + total + "</strong>" + (halved ? " (halved — blinded)" : "") + "</p>");
+    lines.push("<h3>" + label + "</h3>");
+    lines.push("<p>Roll: <strong>" + total + "</strong>" + (statuses.blinded ? " (halved — blinded)" : "") + "</p>");
     if (hit) {
       lines.push(
         "<p><strong>Hit</strong> vs DA " + da + " · " + damage + " damage" +
@@ -118,11 +157,17 @@ class CodewordHeroSheet extends ActorSheet {
     } else {
       lines.push("<p><strong>Miss</strong> vs DA " + da + "</p>");
     }
+    if (manaCost > 0) lines.push("<p>" + manaCost + " Mana spent</p>");
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       content: "<div class='codeword-hero roll'>" + lines.join("") + "</div>"
     });
+
+    if (manaCost > 0) {
+      const remaining = Math.max(0, Number((system.mana || {}).value || 0) - manaCost);
+      await this.actor.update({ "system.mana.value": remaining });
+    }
   }
 }
 

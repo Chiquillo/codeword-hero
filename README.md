@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.1.0
+- **Version:** 0.2.0
 - **Author:** Unknown author
 
 ## Install
@@ -14,14 +14,21 @@ A tactical fantasy roleplaying system built on attribute dice, surges and overlo
 4. Create a world with this system, then create a **Character** actor.
 
 To install from a URL instead, host the folder (or the zip) anywhere static, then use
-**Install System → Manifest URL** with the address of `system.json`. Update the
-`url`, `manifest` and `download` fields in `system.json` to match where you host it.
+**Install System → Manifest URL** with the address of `system.json`.
+
+## Character sheet
+
+- **Identity** — player, hero, specialization, race, level and XP.
+- **Attributes** — Strength, Agility and Intelligence, each a die (`1d4` → `2d12`) plus a modifier.
+- **Resources** — HP with temp and amulet pools, Mana with a reserve, armor, initiative, target DA.
+- **Skills** — four slots (three skills and an Ultimate) with rank, type, Mana, damage bonus and description. Roll spends the Mana and compares to the target DA.
+- **Passives** (levels 2–15), **racial bonuses** (1/5/9/13), **items** and **notes**.
 
 ## Combat engine
 
 | Stat | Formula |
 | --- | --- |
-| Max HP | (5 × Strength die) + (15 × Strength modifier) |
+| Max HP | (5 × Strength die) + (15 × Strength modifier) + Amulet HP |
 | Max Mana | (5 × Intelligence die) + (10 × Intelligence modifier) − Reserve |
 | Damage Avoidance | Agility die + Agility modifier + Armor |
 | Movement | 30 + (5 × Agility modifier) − (5 × Armor) |
