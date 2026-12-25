@@ -92,7 +92,10 @@
     <div class="skill-grid">
       {{#each skillRows as |skill|}}
         <div class="skill" data-index="{{skill.index}}">
-          <span class="skill-slot">{{skill.slot}}</span>
+          <div class="skill-head">
+            <span class="skill-slot">{{skill.slot}}</span>
+            <button type="button" class="use-skill" data-index="{{skill.index}}" title="Show this skill in chat">Use</button>
+          </div>
           <input type="text" name="system.skills.{{skill.index}}.name" value="{{skill.name}}" placeholder="Skill name" />
           <div class="skill-fields">
             <label>Rank

@@ -176,6 +176,14 @@ function normalizeSystem(system) {
   return source;
 }
 
+function escapeHtml(value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 class CodewordHeroSheet extends ActorSheet {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -220,6 +228,7 @@ class CodewordHeroSheet extends ActorSheet {
     super.activateListeners(html);
     html.find(".roll-attack").on("click", this._onRoll.bind(this));
     html.find(".item-delete").on("click", this._onDeleteItem.bind(this));
+    html.find(".use-skill").on("click", this._onUseSkill.bind(this));
     html.on("change", LIST_SELECTOR, this._onListChange.bind(this));
   }
 
@@ -300,6 +309,37 @@ class CodewordHeroSheet extends ActorSheet {
     const removed = (this.actor.system.items || [])[index];
     await this.actor.update({ "system.items": items });
     ui.notifications.info((removed && removed.name ? removed.name : "Item") + " removed from " + this.actor.name + ".");
+  }
+
+  async _onUseSkill(event) {
+    event.preventDefault();
+    const index = Number(event.currentTarget.dataset.index);
+    const form = (event.currentTarget && event.currentTarget.form) || this.form;
+    const name = readField(form, "skills", index, "name") || "Skill " + (index + 1);
+    const type = readField(form, "skills", index, "type");
+    const rank = readField(form, "skills", index, "rank");
+    const mana = Number(readField(form, "skills", index, "mana")) || 0;
+    const range = readField(form, "skills", index, "range");
+    const description = readField(form, "skills", index, "description");
+
+    const details = [];
+    if (type) details.push(escapeHtml(type));
+    if (rank) details.push("Rank " + escapeHtml(rank));
+    if (mana > 0) details.push(escapeHtml(mana) + " Mana");
+    if (range) details.push(escapeHtml(range));
+
+    const content = [
+      "<div class='codeword-hero skill-use'>",
+      "<h3>" + escapeHtml(name) + "</h3>",
+      details.length ? "<p><strong>" + details.join(" · ") + "</strong></p>" : "",
+      description ? "<p>" + escapeHtml(description) + "</p>" : "",
+      "</div>"
+    ].join("");
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      content: content
+    });
   }
 
   async _onSubmit(event, options = {}) {

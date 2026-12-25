@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.8.1
+- **Version:** 0.8.2
 - **Author:** Unknown author
 
 ## Install
