@@ -198,6 +198,11 @@ class CodewordHeroSheet extends ActorSheet {
     const context = super.getData();
     context.system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
     context.stats = deriveStats(context.system);
+    context.system.hp.value = Math.max(0, Math.min(Number(context.system.hp.value) || 0, context.stats.maxHp));
+    context.system.mana.value = Math.max(
+      0,
+      Math.min(Number(context.system.mana.value) || 0, context.stats.maxMana)
+    );
     const attributes = context.system.attributes || {};
     context.attributeRows = ATTRIBUTES.map(function (attribute) {
       const entry = attributes[attribute.key] || {};
@@ -229,6 +234,11 @@ class CodewordHeroSheet extends ActorSheet {
     html.find(".roll-attack").on("click", this._onRoll.bind(this));
     html.find(".item-delete").on("click", this._onDeleteItem.bind(this));
     html.find(".use-skill").on("click", this._onUseSkill.bind(this));
+    html.on(
+      "change",
+      'input[name="system.hp.value"], input[name="system.mana.value"]',
+      this._onClampResource.bind(this)
+    );
     html.on("change", LIST_SELECTOR, this._onListChange.bind(this));
   }
 
@@ -297,6 +307,19 @@ class CodewordHeroSheet extends ActorSheet {
     } catch (error) {
       console.error("Codeword: Hero — could not save the list fields", error);
       ui.notifications.error("Codeword: Hero — could not save that field. See the console for details.");
+    }
+  }
+
+  async _onClampResource(event) {
+    const input = event.currentTarget;
+    const isHp = input.name === "system.hp.value";
+    const stats = deriveStats(normalizeSystem(foundry.utils.deepClone(this.actor.system)));
+    const max = isHp ? stats.maxHp : stats.maxMana;
+    const value = Number(input.value) || 0;
+    const clamped = Math.max(0, Math.min(value, max));
+    input.value = clamped;
+    if (clamped !== value) {
+      await this.actor.update(isHp ? { "system.hp.value": clamped } : { "system.mana.value": clamped });
     }
   }
 
