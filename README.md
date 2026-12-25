@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.7.1
+- **Version:** 0.8.0
 - **Author:** Unknown author
 
 ## Install
@@ -48,7 +48,8 @@ To install from a URL instead, host the folder (or the zip) anywhere static, the
 ## Compendium
 
 The first time a GM loads a world, the system builds a **Codeword: Hero** folder in
-the Compendium sidebar with three packs inside it: **Skills**, **Passives** and **Racial Bonuses**.
+the Compendium sidebar with four packs inside it: **Skills**, **Ultimates**, **Passives** and
+**Racial Bonuses**.
 
 Drag an entry onto a character sheet and it fills the matching section:
 
