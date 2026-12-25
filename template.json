@@ -33,7 +33,8 @@
         },
         "mana": {
           "value": 20,
-          "reserve": 0
+          "reserve": 0,
+          "amulet": 0
         },
         "vulnerable": false,
         "statuses": {
@@ -41,7 +42,6 @@
           "blinded": false,
           "snared": false
         },
-        "target_da": 4,
         "skills": [
           {
             "slot": "Skill 1",

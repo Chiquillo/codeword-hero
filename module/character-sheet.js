@@ -74,12 +74,13 @@ function deriveStats(system) {
   const hp = system.hp || {};
   const mana = system.mana || {};
   const reserve = Number(mana.reserve) || 0;
+  const amuletMana = Number(mana.amulet) || 0;
   const statuses = system.statuses || {};
 
   const maxHp = 5 * dieProfile(strength.die).sides + 15 * (Number(strength.mod) || 0) + (Number(hp.amulet) || 0);
   const maxMana = Math.max(
     0,
-    5 * dieProfile(intelligence.die).sides + 10 * (Number(intelligence.mod) || 0) - reserve
+    5 * dieProfile(intelligence.die).sides + 10 * (Number(intelligence.mod) || 0) - reserve + amuletMana
   );
 
   let da = dieProfile(agility.die).sides + (Number(agility.mod) || 0) + armor;
@@ -102,6 +103,21 @@ function deriveStats(system) {
     initiative: initiative,
     movement: Math.max(0, movement)
   };
+}
+
+function targetDa() {
+  const targeted = Array.from(game.user.targets || []);
+  const token = targeted[0];
+  const actor = token && token.actor;
+  if (!actor || !actor.system) return 0;
+  return deriveStats(actor.system).da;
+}
+
+function targetName() {
+  const targeted = Array.from(game.user.targets || []);
+  const token = targeted[0];
+  const actor = token && token.actor;
+  return actor ? actor.name : "";
 }
 
 function normalizeSystem(system) {
@@ -135,7 +151,8 @@ function normalizeSystem(system) {
 
   if (!Array.isArray(source.items)) source.items = [];
   if (!source.hp) source.hp = { value: 0, temp: 0, amulet: 0 };
-  if (!source.mana) source.mana = { value: 0, reserve: 0 };
+  if (!source.mana) source.mana = { value: 0, reserve: 0, amulet: 0 };
+  if (source.mana.amulet === undefined) source.mana.amulet = 0;
   if (!source.statuses) source.statuses = { stunned: false, blinded: false, snared: false };
   if (source.notes === undefined || source.notes === null) source.notes = "";
 
@@ -203,7 +220,7 @@ class CodewordHeroSheet extends ActorSheet {
     const entry = values[attributeKey] || {};
     const roll = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
     const total = roll.total;
-    const da = Number(system.target_da) || 0;
+    const da = targetDa();
     const hit = total >= da;
     const excess = total - da;
     const multiplier = hit ? 1 + Math.floor(Math.max(excess, 0) / 10) : 0;
@@ -214,6 +231,7 @@ class CodewordHeroSheet extends ActorSheet {
     lines.push("<h3>" + label + "</h3>");
     lines.push("<p>Dice: <strong>" + rollBreakdown(roll) + "</strong></p>");
     lines.push("<p>Total: <strong>" + total + "</strong>" + (statuses.blinded ? " (halved — blinded)" : "") + "</p>");
+    lines.push("<p>Target: " + (targetName() || "none targeted") + " · DA " + da + "</p>");
     if (hit) {
       lines.push(
         "<p><strong>Hit</strong> vs DA " + da + " · " + damage + " damage" +
