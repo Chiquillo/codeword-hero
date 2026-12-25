@@ -114,6 +114,9 @@ function deriveStats(system) {
   };
 }
 
+const LIST_SELECTOR =
+  '[name^="system.skills."], [name^="system.passives."], [name^="system.racial_bonuses."], [name^="system.items."]';
+
 function readField(form, key, index, field) {
   const input = form.querySelector('[name="system.' + key + '.' + index + '.' + field + '"]');
   return input ? input.value : "";
@@ -216,11 +219,11 @@ class CodewordHeroSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
     html.find(".roll-attack").on("click", this._onRoll.bind(this));
+    html.on("change", LIST_SELECTOR, this._onListChange.bind(this));
   }
 
-  async _onSubmit(event, options = {}) {
-    const form = event && event.target;
-    if (!form || !form.querySelector) return super._onSubmit(event, options);
+  _collectLists(form) {
+    if (!form || !form.querySelector) return null;
 
     const skills = SKILL_SLOTS.map(function (slot, index) {
       return {
@@ -267,23 +270,40 @@ class CodewordHeroSheet extends ActorSheet {
         };
       });
 
-    form
-      .querySelectorAll(
-        '[name^="system.skills."], [name^="system.passives."], [name^="system.racial_bonuses."], [name^="system.items."]'
-      )
-      .forEach(function (node) { node.disabled = true; });
+    return {
+      skills: skills,
+      passives: passives,
+      racial_bonuses: racial_bonuses,
+      items: items
+    };
+  }
 
-    const result = await super._onSubmit(event, options);
+  async _onListChange(event) {
+    const form = (event.currentTarget && event.currentTarget.form) || this.form;
+    const payload = this._collectLists(form);
+    if (!payload) return;
+    try {
+      await this.actor.update({ system: payload }, { render: false });
+    } catch (error) {
+      console.error("Codeword: Hero — could not save the list fields", error);
+      ui.notifications.error("Codeword: Hero — could not save that field. See the console for details.");
+    }
+  }
 
-    await this.actor.update({
-      system: {
-        skills: skills,
-        passives: passives,
-        racial_bonuses: racial_bonuses,
-        items: items
-      }
-    });
+  async _onSubmit(event, options = {}) {
+    const form = this.form || (event && event.target);
+    const payload = this._collectLists(form);
+    const listNodes = form && form.querySelectorAll ? form.querySelectorAll(LIST_SELECTOR) : [];
+    listNodes.forEach(function (node) { node.disabled = true; });
 
+    let result;
+    try {
+      result = await super._onSubmit(event, options);
+    } finally {
+      listNodes.forEach(function (node) { node.disabled = false; });
+    }
+
+    if (payload) await this.actor.update({ system: payload });
     return result;
   }
 
