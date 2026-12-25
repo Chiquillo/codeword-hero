@@ -3,14 +3,7 @@
     <div class="identity">
       <label>Player <input type="text" name="system.player" value="{{system.player}}" /></label>
       <label>Hero <input type="text" name="name" value="{{actor.name}}" /></label>
-      <label>Specialization
-        <select name="system.specialization">
-          <option value=""></option>
-          {{#each specializations as |spec|}}
-            <option value="{{spec}}" {{#if (eq ../system.specialization spec)}}selected{{/if}}>{{spec}}</option>
-          {{/each}}
-        </select>
-      </label>
+      <label>Specialization <input type="text" name="system.specialization" value="{{system.specialization}}" placeholder="Type or drag one in" /></label>
       <label>Race <input type="text" name="system.race" value="{{system.race}}" /></label>
     </div>
     <div class="meta">
