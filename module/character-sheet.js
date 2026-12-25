@@ -114,6 +114,11 @@ function deriveStats(system) {
   };
 }
 
+function readField(form, key, index, field) {
+  const input = form.querySelector('[name="system.' + key + '.' + index + '.' + field + '"]');
+  return input ? input.value : "";
+}
+
 function targetDa() {
   const targeted = Array.from(game.user.targets || []);
   const token = targeted[0];
@@ -211,6 +216,75 @@ class CodewordHeroSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
     html.find(".roll-attack").on("click", this._onRoll.bind(this));
+  }
+
+  async _onSubmit(event, options = {}) {
+    const form = event && event.target;
+    if (!form || !form.querySelector) return super._onSubmit(event, options);
+
+    const skills = SKILL_SLOTS.map(function (slot, index) {
+      return {
+        slot: slot,
+        name: readField(form, "skills", index, "name"),
+        rank: Number(readField(form, "skills", index, "rank")) || 0,
+        type: readField(form, "skills", index, "type"),
+        mana: Number(readField(form, "skills", index, "mana")) || 0,
+        range: readField(form, "skills", index, "range"),
+        description: readField(form, "skills", index, "description")
+      };
+    });
+
+    const passives = PASSIVE_LEVELS.map(function (level, index) {
+      return {
+        level: level,
+        name: readField(form, "passives", index, "name"),
+        description: readField(form, "passives", index, "description")
+      };
+    });
+
+    const racial_bonuses = RACIAL_LEVELS.map(function (level, index) {
+      return {
+        level: level,
+        name: readField(form, "racial_bonuses", index, "name"),
+        description: readField(form, "racial_bonuses", index, "description")
+      };
+    });
+
+    const itemIndexes = [];
+    form.querySelectorAll('[name^="system.items."]').forEach(function (node) {
+      const match = String(node.name).match(/^system.items.(d+)./);
+      if (match) {
+        const index = Number(match[1]);
+        if (itemIndexes.indexOf(index) === -1) itemIndexes.push(index);
+      }
+    });
+    const items = itemIndexes
+      .sort(function (a, b) { return a - b; })
+      .map(function (index) {
+        return {
+          name: readField(form, "items", index, "name"),
+          description: readField(form, "items", index, "description")
+        };
+      });
+
+    form
+      .querySelectorAll(
+        '[name^="system.skills."], [name^="system.passives."], [name^="system.racial_bonuses."], [name^="system.items."]'
+      )
+      .forEach(function (node) { node.disabled = true; });
+
+    const result = await super._onSubmit(event, options);
+
+    await this.actor.update({
+      system: {
+        skills: skills,
+        passives: passives,
+        racial_bonuses: racial_bonuses,
+        items: items
+      }
+    });
+
+    return result;
   }
 
   async _onRoll(event) {
