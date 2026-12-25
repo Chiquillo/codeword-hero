@@ -252,7 +252,7 @@ class CodewordHeroSheet extends ActorSheet {
 
     const itemIndexes = [];
     form.querySelectorAll('[name^="system.items."]').forEach(function (node) {
-      const match = String(node.name).match(/^system.items.(d+)./);
+      const match = String(node.name).match(/^system[.]items[.]([0-9]+)[.]/);
       if (match) {
         const index = Number(match[1]);
         if (itemIndexes.indexOf(index) === -1) itemIndexes.push(index);
