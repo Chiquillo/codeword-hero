@@ -307,6 +307,53 @@ class CodewordHeroSheet extends ActorSheet {
     return result;
   }
 
+  _skillType(type) {
+    const mapped = { Intelligence: "INT", Strength: "STR", Agility: "AGI" };
+    return mapped[type] || type || "Activation";
+  }
+
+  async _onDropItem(event, item) {
+    const source = item && item.document ? item.document : item;
+    if (!source || !source.type || !this.actor.isOwner) return super._onDropItem(event, item);
+    const system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
+    const data = source.system || {};
+
+    if (source.type === "skill") {
+      const slot = system.skills.find(function (entry) { return !entry.name; });
+      if (!slot) {
+        ui.notifications.warn("All four skill slots are full — clear one before dropping another skill.");
+        return false;
+      }
+      slot.name = source.name;
+      slot.type = this._skillType(data.type);
+      slot.mana = Number(data.mana) || 0;
+      slot.range = data.range || "";
+      slot.description = data.description || "";
+    } else if (source.type === "passive") {
+      const row = system.passives.find(function (entry) { return !entry.name; });
+      if (!row) {
+        ui.notifications.warn("Every passive level is filled — clear one before dropping another passive.");
+        return false;
+      }
+      row.name = source.name;
+      row.description = data.description || "";
+    } else if (source.type === "racial_bonus") {
+      const row = system.racial_bonuses.find(function (entry) { return !entry.name; });
+      if (!row) {
+        ui.notifications.warn("Every racial bonus slot is filled — clear one before dropping another.");
+        return false;
+      }
+      row.name = source.name;
+      row.description = data.description || "";
+    } else {
+      system.items.push({ name: source.name, description: data.description || "" });
+    }
+
+    await this.actor.update({ system: system });
+    ui.notifications.info(source.name + " added to " + this.actor.name + ".");
+    return true;
+  }
+
   async _onRoll(event) {
     event.preventDefault();
     const data = event.currentTarget.dataset;

@@ -116,6 +116,8 @@
                 <option value="Attribute" {{#if (eq skill.type "Attribute")}}selected{{/if}}>Attribute</option>
                 <option value="Reaction" {{#if (eq skill.type "Reaction")}}selected{{/if}}>Reaction</option>
                 <option value="Toggle" {{#if (eq skill.type "Toggle")}}selected{{/if}}>Toggle</option>
+                <option value="Permanent" {{#if (eq skill.type "Permanent")}}selected{{/if}}>Permanent</option>
+                <option value="Passive" {{#if (eq skill.type "Passive")}}selected{{/if}}>Passive</option>
               </select>
             </label>
             <label>Range <input type="text" name="system.skills.{{skill.index}}.range" value="{{skill.range}}" placeholder="Range" /></label>

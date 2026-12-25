@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.5.5
+- **Version:** 0.6.0
 - **Author:** Unknown author
 
 ## Install
@@ -44,6 +44,17 @@ To install from a URL instead, host the folder (or the zip) anywhere static, the
 - **Blinded** — attack rolls halved (rounded down), movement halved.
 - **Snared** — movement 0.
 - **Vulnerable** — at 0 HP a Hero recovers all HP (not Mana) and dies if reduced to 0 again while Vulnerable.
+
+## Compendium
+
+The first time a GM loads a world, the system builds a compendium pack
+(**Codeword: Hero — Skills, Passives & Racial Bonuses**) and fills it with every
+skill, passive and racial bonus. Drag any entry onto a character sheet: skills fill the first empty
+skill slot (with its type, Mana, range and description), passives and racial bonuses fill their first
+empty level row, and any other item lands in the Items list.
+
+If your server does not allow the system to create a compendium pack, the same entries are placed in an
+Items sidebar folder instead — drag them from there.
 
 ## Licence
 

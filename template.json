@@ -181,8 +181,30 @@
   },
   "Item": {
     "types": [
-      "item"
+      "item",
+      "skill",
+      "passive",
+      "racial_bonus"
     ],
-    "templates": {}
+    "templates": {
+      "item": {
+        "description": ""
+      },
+      "skill": {
+        "type": "Activation",
+        "mana": 0,
+        "range": "",
+        "description": ""
+      },
+      "passive": {
+        "level": 2,
+        "maxRank": 5,
+        "specializations": "All",
+        "description": ""
+      },
+      "racial_bonus": {
+        "description": ""
+      }
+    }
   }
 }
