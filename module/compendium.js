@@ -1,5 +1,5 @@
 const SYSTEM_ID = "codeword-hero";
-const VERSION = "0.9.1";
+const VERSION = "0.9.2";
 const FOLDER_NAME = "Codeword: Hero";
 const LEGACY_PACK = "codeword-hero-compendium";
 const PACKS = [{"collection":"world.codeword-hero-skills","key":"codeword-hero-skills","label":"Skills","pack":"skills"},{"collection":"world.codeword-hero-ultimates","key":"codeword-hero-ultimates","label":"Ultimates","pack":"ultimates"},{"collection":"world.codeword-hero-specializations","key":"codeword-hero-specializations","label":"Specializations","pack":"specializations"},{"collection":"world.codeword-hero-passives","key":"codeword-hero-passives","label":"Passives","pack":"passives"},{"collection":"world.codeword-hero-racial-bonuses","key":"codeword-hero-racial-bonuses","label":"Racial Bonuses","pack":"racial_bonuses"}];
@@ -7,12 +7,6 @@ const ITEMS = [{"pack":"ultimates","name":"Angelic Form","type":"skill","system"
 
 function documentsFor(bucket) {
   return ITEMS.filter(function (item) { return item.pack === bucket; }).map(function (item) {
-    return { name: item.name, type: item.type, system: item.system };
-  });
-}
-
-function allDocuments() {
-  return ITEMS.map(function (item) {
     return { name: item.name, type: item.type, system: item.system };
   });
 }
@@ -37,44 +31,59 @@ async function seedPack(pack, bucket) {
   return fresh.length;
 }
 
-async function ensureFolder() {
-  const existing = game.folders.find(function (folder) {
-    return folder.type === "Compendium" && folder.name === FOLDER_NAME;
-  });
-  if (existing) return existing.id;
-  const created = await Folder.create({ name: FOLDER_NAME, type: "Compendium" });
-  return created ? created.id : null;
-}
-
-async function seedPacks(folderId) {
-  let added = 0;
-  for (const config of PACKS) {
-    let pack = game.packs.get(config.collection);
-    if (!pack) {
-      const data = { name: config.key, label: config.label, type: "Item" };
-      if (folderId) data.folder = folderId;
-      pack = await CompendiumCollection.createCompendium(data);
-    }
-    added += await seedPack(pack, config.pack);
-  }
-  return added;
-}
-
-async function seedFolder() {
-  const name = FOLDER_NAME + " — Compendium";
-  const existing = game.folders.find(function (folder) {
-    return folder.type === "Item" && folder.name === name;
-  });
-  const folder = existing || (await Folder.create({ name: name, type: "Item" }));
+async function seedPackFolder(bucket, folderId) {
+  const docs = documentsFor(bucket);
   const known = {};
-  game.items.forEach(function (item) { known[item.name] = true; });
-  const fresh = allDocuments().filter(function (doc) { return !known[doc.name]; });
+  game.items.forEach(function (item) {
+    if (item.folder && item.folder.id === folderId) known[item.name] = true;
+  });
+  const fresh = docs.filter(function (doc) { return !known[doc.name]; });
   if (fresh.length) {
     await Item.createDocuments(
-      fresh.map(function (doc) { return Object.assign({ folder: folder.id }, doc); })
+      fresh.map(function (doc) { return Object.assign({ folder: folderId }, doc); })
     );
   }
   return fresh.length;
+}
+
+async function ensureFolder(type, name) {
+  const existing = game.folders.find(function (folder) {
+    return folder.type === type && folder.name === name;
+  });
+  if (existing) return existing.id;
+  const created = await Folder.create({ name: name, type: type });
+  return created ? created.id : null;
+}
+
+async function seedPacks() {
+  const folderId = await ensureFolder("Compendium", FOLDER_NAME).catch(function () { return null; });
+  let added = 0;
+  const failed = [];
+
+  for (const config of PACKS) {
+    try {
+      let pack = game.packs.get(config.collection);
+      if (!pack) {
+        const data = { name: config.key, label: config.label, type: "Item" };
+        if (folderId) data.folder = folderId;
+        await CompendiumCollection.createCompendium(data);
+        pack = game.packs.get(config.collection);
+      }
+      if (!pack) throw new Error("compendium pack unavailable");
+      added += await seedPack(pack, config.pack);
+    } catch (error) {
+      console.error("Codeword: Hero — the " + config.label + " compendium could not be built", error);
+      failed.push(config.label);
+      try {
+        const itemFolder = await ensureFolder("Item", FOLDER_NAME + " — " + config.label);
+        added += await seedPackFolder(config.pack, itemFolder);
+      } catch (folderError) {
+        console.error("Codeword: Hero — could not put " + config.label + " in an Items folder", folderError);
+      }
+    }
+  }
+
+  return { added: added, failed: failed };
 }
 
 Hooks.once("init", () => {
@@ -84,43 +93,43 @@ Hooks.once("init", () => {
     type: String,
     default: ""
   });
+
+  const labels = CONFIG.Item.typeLabels || (CONFIG.Item.typeLabels = {});
+  ["skill", "passive", "racial_bonus", "specialization"].forEach(function (type) {
+    if (!labels[type]) labels[type] = type.charAt(0).toUpperCase() + type.slice(1);
+  });
 });
 
 Hooks.once("ready", async () => {
   if (!game.user.isGM || !ITEMS.length) return;
   const seeded = game.settings.get(SYSTEM_ID, "compendiumVersion") === VERSION;
-  const ready = PACKS.every(function (config) { return game.packs.get(config.collection); });
-  if (seeded && ready) return;
+  const complete = PACKS.every(function (config) {
+    return Boolean(game.packs.get(config.collection));
+  });
+  if (seeded && complete) return;
 
-  try {
-    const folderId = await ensureFolder().catch(function () { return null; });
-    const added = await seedPacks(folderId);
-    const legacy = game.packs.get("world." + LEGACY_PACK);
-    if (legacy) {
-      try {
-        await legacy.deleteCompendium();
-      } catch (error) {
-        console.warn("Codeword: Hero — could not remove the old single compendium pack", error);
-      }
-    }
-    await game.settings.set(SYSTEM_ID, "compendiumVersion", VERSION);
-    ui.notifications.info(
-      FOLDER_NAME + " — compendium ready (" + added + " new item(s) in Skills, Ultimates, Passives and Racial Bonuses)."
+  const result = await seedPacks();
+
+  if (result.failed.length) {
+    ui.notifications.error(
+      FOLDER_NAME + " — could not create the " + result.failed.join(", ") +
+      " compendium. Those entries were placed in Items folders instead."
     );
-  } catch (error) {
-    console.error("Codeword: Hero — could not build the compendium packs", error);
+    return;
+  }
+
+  const legacy = game.packs.get("world." + LEGACY_PACK);
+  if (legacy) {
     try {
-      const added = await seedFolder();
-      await game.settings.set(SYSTEM_ID, "compendiumVersion", VERSION);
-      ui.notifications.warn(
-        FOLDER_NAME + " — your server refused compendium packs, so " + added +
-        " item(s) went into an Items folder instead. Drag them from the Items sidebar."
-      );
-    } catch (fallbackError) {
-      console.error("Codeword: Hero — could not create the compendium items", fallbackError);
-      ui.notifications.error(
-        FOLDER_NAME + " — could not create the compendium. See the console for details."
-      );
+      await legacy.deleteCompendium();
+    } catch (error) {
+      console.warn("Codeword: Hero — could not remove the old single compendium pack", error);
     }
   }
+
+  await game.settings.set(SYSTEM_ID, "compendiumVersion", VERSION);
+  ui.notifications.info(
+    FOLDER_NAME + " — compendium ready (" + result.added +
+    " new item(s) in Skills, Ultimates, Specializations, Passives and Racial Bonuses)."
+  );
 });
