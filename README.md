@@ -3,7 +3,7 @@
 A tactical fantasy roleplaying system built on attribute dice, surges and overload.
 
 - **Package id:** `codeword-hero`
-- **Version:** 0.4.4
+- **Version:** 0.5.0
 - **Author:** Unknown author
 
 ## Install
@@ -35,6 +35,7 @@ To install from a URL instead, host the folder (or the zip) anywhere static, the
 | Movement | 30 + (5 × Agility modifier) − (5 × Armor) |
 
 - **Attack roll** — roll the attribute die, add its modifier, hit if the result meets or beats the target's DA.
+- **Dice modules** — rolls use Foundry's native Roll API (surge is an exploding die, `1d8x`), so Dice So Nice and other chat-roll modules animate them.
 - **Surge** — rolling the highest number on a die rolls it again and adds the result; unlimited.
 - **2d12** — roll both dice and keep the higher result.
 - **Damage** — the attack roll result plus any damage bonus, minus the target's DA.

@@ -17,25 +17,28 @@ function dieProfile(label) {
   };
 }
 
-function rollDie(sides) {
-  const faces = [1 + Math.floor(Math.random() * sides)];
-  while (faces[faces.length - 1] === sides && faces.length < 40) {
-    faces.push(1 + Math.floor(Math.random() * sides));
-  }
+async function rollOne(sides) {
+  const roll = new Roll("1d" + sides + "x");
+  await roll.evaluate();
+  const die = roll.dice && roll.dice[0];
+  const faces = die
+    ? die.results.map(function (result) { return result.result; })
+    : [roll.total];
   return {
     sides: sides,
     faces: faces,
-    total: faces.reduce(function (sum, face) { return sum + face; }, 0),
-    surges: faces.length - 1
+    total: roll.total,
+    surges: Math.max(0, faces.length - 1),
+    roll: roll
   };
 }
 
-function rollAttribute(die, modifier, halve) {
+async function rollAttribute(die, modifier, halve) {
   const profile = dieProfile(die);
   const dice = [];
   let best = 0;
   for (let i = 0; i < profile.count; i += 1) {
-    const rolled = rollDie(profile.sides);
+    const rolled = await rollOne(profile.sides);
     dice.push(rolled);
     if (rolled.total > dice[best].total) best = i;
   }
@@ -43,12 +46,13 @@ function rollAttribute(die, modifier, halve) {
   const raw = kept.total + (Number(modifier) || 0);
   return {
     dice: dice,
+    rolls: dice.map(function (entry) { return entry.roll; }),
     keptIndex: best,
     modifier: Number(modifier) || 0,
     raw: raw,
     total: halve ? Math.floor(raw / 2) : raw,
     halved: Boolean(halve),
-    surges: dice.reduce(function (sum, rolled) { return sum + rolled.surges; }, 0)
+    surges: dice.reduce(function (sum, entry) { return sum + entry.surges; }, 0)
   };
 }
 
@@ -223,7 +227,7 @@ class CodewordHeroSheet extends ActorSheet {
     const label = (attribute ? attribute.label : attributeKey) + " attack";
 
     const entry = values[attributeKey] || {};
-    const roll = rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
+    const roll = await rollAttribute(entry.die || "1d4", entry.mod, Boolean(statuses.blinded));
     const total = roll.total;
     const da = targetDa();
     const hit = total >= da;
@@ -249,7 +253,9 @@ class CodewordHeroSheet extends ActorSheet {
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: "<div class='codeword-hero roll'>" + lines.join("") + "</div>"
+      content: "<div class='codeword-hero roll'>" + lines.join("") + "</div>",
+      rolls: roll.rolls,
+      sound: CONFIG.sounds && CONFIG.sounds.dice
     });
 
     if (manaCost > 0) {
