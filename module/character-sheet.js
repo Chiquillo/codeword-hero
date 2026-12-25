@@ -312,50 +312,79 @@ class CodewordHeroSheet extends ActorSheet {
     return mapped[type] || type || "Activation";
   }
 
+  async _droppedItem(item) {
+    if (!item) return null;
+    if (item.name || item.system) return item;
+    try {
+      return await Item.implementation.fromDropData(item);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  _droppedKind(source) {
+    if (!source) return "";
+    if (source.type === "skill" || source.type === "passive" || source.type === "racial_bonus") {
+      return source.type;
+    }
+    const flag = source.flags && source.flags[SYSTEM_ID];
+    if (flag && flag.kind) return flag.kind;
+    return source.type === "item" ? "item" : "";
+  }
+
+  _dropIndex(event, kind) {
+    const selector =
+      kind === "skill" ? ".skill[data-index]" : '.list-row[data-kind="' + kind + '"]';
+    const element = event && event.target && event.target.closest
+      ? event.target.closest(selector)
+      : null;
+    if (!element) return -1;
+    const index = Number(element.dataset.index);
+    return Number.isInteger(index) && index >= 0 ? index : -1;
+  }
+
   async _onDropItem(event, item) {
-    const source = item && item.document ? item.document : item;
-    if (!source || !source.type || !this.actor.isOwner) return super._onDropItem(event, item);
+    const source = await this._droppedItem(item);
+    const kind = this._droppedKind(source);
+    if (!kind || !this.actor.isOwner) return super._onDropItem(event, item);
+
     const system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
     const data = source.system || {};
+    const target = this._dropIndex(event, kind);
     let placed = "";
 
-    if (source.type === "skill") {
-      const slot = system.skills.find(function (entry) { return !entry.name; });
+    if (kind === "skill") {
+      const slot = target >= 0 ? system.skills[target] : system.skills.find(function (entry) { return !entry.name; });
       if (!slot) {
-        ui.notifications.warn("All four skill slots are full — clear one before dropping another skill.");
+        ui.notifications.warn("All four skill slots are full — drop onto a slot to replace it, or clear one first.");
         return false;
       }
-      slot.name = source.name;
+      slot.name = source.name || "";
       slot.type = this._skillType(data.type);
       slot.mana = Number(data.mana) || 0;
       slot.range = data.range || "";
       slot.description = data.description || "";
       placed = slot.slot;
-    } else if (source.type === "passive") {
-      const row = system.passives.find(function (entry) { return !entry.name; });
+    } else if (kind === "passive" || kind === "racial_bonus") {
+      const rows = kind === "passive" ? system.passives : system.racial_bonuses;
+      const row = target >= 0 ? rows[target] : rows.find(function (entry) { return !entry.name; });
       if (!row) {
-        ui.notifications.warn("Every passive level is filled — clear one before dropping another passive.");
+        ui.notifications.warn(
+          (kind === "passive" ? "Every passive level is filled" : "Every racial bonus slot is filled") +
+          " — drop onto a row to replace it, or clear one first."
+        );
         return false;
       }
-      row.name = source.name;
+      row.name = source.name || "";
       row.description = data.description || "";
-      placed = "the Level " + row.level + " passive row";
-    } else if (source.type === "racial_bonus") {
-      const row = system.racial_bonuses.find(function (entry) { return !entry.name; });
-      if (!row) {
-        ui.notifications.warn("Every racial bonus slot is filled — clear one before dropping another.");
-        return false;
-      }
-      row.name = source.name;
-      row.description = data.description || "";
-      placed = "the Level " + row.level + " racial bonus row";
+      placed = "the Level " + row.level + (kind === "passive" ? " passive row" : " racial bonus row");
     } else {
-      system.items.push({ name: source.name, description: data.description || "" });
+      system.items.push({ name: source.name || "", description: data.description || "" });
       placed = "the Items list";
     }
 
     await this.actor.update({ system: system });
-    ui.notifications.info(source.name + " → " + placed + " on " + this.actor.name + ".");
+    ui.notifications.info((source.name || "Item") + " → " + placed + " on " + this.actor.name + ".");
     return true;
   }
 

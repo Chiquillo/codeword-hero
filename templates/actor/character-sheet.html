@@ -91,7 +91,7 @@
     <h3>Skills</h3>
     <div class="skill-grid">
       {{#each skillRows as |skill|}}
-        <div class="skill">
+        <div class="skill" data-index="{{skill.index}}">
           <span class="skill-slot">{{skill.slot}}</span>
           <input type="text" name="system.skills.{{skill.index}}.name" value="{{skill.name}}" placeholder="Skill name" />
           <div class="skill-fields">
@@ -132,7 +132,7 @@
     <div>
       <h3>Passives</h3>
       {{#each system.passives as |passive index|}}
-        <div class="list-row">
+        <div class="list-row" data-kind="passive" data-index="{{index}}">
           <span class="level">Level {{passive.level}}</span>
           <input type="text" name="system.passives.{{index}}.name" value="{{passive.name}}" placeholder="Passive" />
           <textarea name="system.passives.{{index}}.description" placeholder="Description" rows="2">{{passive.description}}</textarea>
@@ -142,7 +142,7 @@
     <div>
       <h3>Racial bonuses</h3>
       {{#each system.racial_bonuses as |bonus index|}}
-        <div class="list-row">
+        <div class="list-row" data-kind="racial_bonus" data-index="{{index}}">
           <span class="level">Level {{bonus.level}}</span>
           <input type="text" name="system.racial_bonuses.{{index}}.name" value="{{bonus.name}}" placeholder="Bonus" />
           <textarea name="system.racial_bonuses.{{index}}.description" placeholder="Description" rows="2">{{bonus.description}}</textarea>
