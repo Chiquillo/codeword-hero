@@ -80,10 +80,10 @@
     <label>Amulet HP <input type="number" name="system.hp.amulet" value="{{system.hp.amulet}}" data-dtype="Number" /></label>
     <label>Amulet Mana <input type="number" name="system.mana.amulet" value="{{system.mana.amulet}}" data-dtype="Number" /></label>
     <div class="status-row">
-      <label class="toggle"><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
-      <label class="toggle"><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
-      <label class="toggle"><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
-      <label class="toggle"><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
+      <label class="toggle" title="A hero becomes Vulnerable when HP reaches 0. If a hero reaches 0 HP while Vulnerable, the hero dies. A hero can choose to surrender at any point while Vulnerable to avoid dying. Heroes can be healed while vulnerable but are unable to recover from being Vulnerable until they rest."><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
+      <label class="toggle" title="Characters that are stunned have their movement reduced to 10 and their DA reduced to half, rounded down."><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
+      <label class="toggle" title="When a character is blinded, their movement is halved and their attack rolls are halved, rounded down. Any area of effect skills will also target their allies."><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
+      <label class="toggle" title="Snared targets have their movement reduced to zero. A creature is required to make a [Strength] or [Agility] check to break free from being snared. This uses the creature's interact action. The DR is equal to the ability's attribute value and modifier."><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
     </div>
   </section>
 
