@@ -402,7 +402,12 @@ class CodewordHeroSheet extends ActorSheet {
 
   _droppedKind(source) {
     if (!source) return "";
-    if (source.type === "skill" || source.type === "passive" || source.type === "racial_bonus") {
+    if (
+      source.type === "skill" ||
+      source.type === "passive" ||
+      source.type === "racial_bonus" ||
+      source.type === "specialization"
+    ) {
       return source.type;
     }
     const flag = source.flags && source.flags[SYSTEM_ID];
@@ -456,6 +461,9 @@ class CodewordHeroSheet extends ActorSheet {
       row.name = source.name || "";
       row.description = data.description || "";
       placed = "the Level " + row.level + (kind === "passive" ? " passive row" : " racial bonus row");
+    } else if (kind === "specialization") {
+      system.specialization = source.name || "";
+      placed = "the Specialization field";
     } else {
       system.items.push({ name: source.name || "", description: data.description || "" });
       placed = "the Items list";
