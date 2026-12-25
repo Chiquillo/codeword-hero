@@ -1,5 +1,5 @@
 const SYSTEM_ID = "codeword-hero";
-const VERSION = "0.8.5";
+const VERSION = "0.8.6";
 const FOLDER_NAME = "Codeword: Hero";
 const LEGACY_PACK = "codeword-hero-compendium";
 const PACKS = [{"collection":"world.codeword-hero-skills","key":"codeword-hero-skills","label":"Skills","pack":"skills"},{"collection":"world.codeword-hero-ultimates","key":"codeword-hero-ultimates","label":"Ultimates","pack":"ultimates"},{"collection":"world.codeword-hero-passives","key":"codeword-hero-passives","label":"Passives","pack":"passives"},{"collection":"world.codeword-hero-racial-bonuses","key":"codeword-hero-racial-bonuses","label":"Racial Bonuses","pack":"racial_bonuses"}];
