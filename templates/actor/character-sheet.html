@@ -79,10 +79,12 @@
     <label>Armor <input type="number" name="system.armor" value="{{system.armor}}" data-dtype="Number" /></label>
     <label>Amulet HP <input type="number" name="system.hp.amulet" value="{{system.hp.amulet}}" data-dtype="Number" /></label>
     <label>Amulet Mana <input type="number" name="system.mana.amulet" value="{{system.mana.amulet}}" data-dtype="Number" /></label>
-    <label class="toggle"><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
-    <label class="toggle"><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
-    <label class="toggle"><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
-    <label class="toggle"><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
+    <div class="status-row">
+      <label class="toggle"><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
+      <label class="toggle"><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
+      <label class="toggle"><input type="checkbox" name="system.statuses.blinded" {{checked system.statuses.blinded}} /> Blinded</label>
+      <label class="toggle"><input type="checkbox" name="system.statuses.snared" {{checked system.statuses.snared}} /> Snared</label>
+    </div>
   </section>
 
   <section class="skills">
@@ -106,7 +108,10 @@
           </div>
           <div class="skill-fields">
             <label>Type
-              <select name="system.skills.{{skill.index}}.type">
+              <select class="skill-type" name="system.skills.{{skill.index}}.type">
+                <option value="STR" {{#if (eq skill.type "STR")}}selected{{/if}}>STR</option>
+                <option value="AGI" {{#if (eq skill.type "AGI")}}selected{{/if}}>AGI</option>
+                <option value="INT" {{#if (eq skill.type "INT")}}selected{{/if}}>INT</option>
                 <option value="Activation" {{#if (eq skill.type "Activation")}}selected{{/if}}>Activation</option>
                 <option value="Attribute" {{#if (eq skill.type "Attribute")}}selected{{/if}}>Attribute</option>
                 <option value="Reaction" {{#if (eq skill.type "Reaction")}}selected{{/if}}>Reaction</option>

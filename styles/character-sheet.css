@@ -209,6 +209,15 @@
   letter-spacing: 0;
 }
 
+.codeword-hero.sheet .adjust .status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+  padding-top: 6px;
+}
+
 .codeword-hero.sheet h3 {
   margin: 10px 0 6px;
   padding-bottom: 3px;
@@ -281,6 +290,11 @@
 .codeword-hero.sheet .skill-fields input[type="text"] {
   flex: 1;
   min-width: 60px;
+}
+
+.codeword-hero.sheet .skill-fields select.skill-type {
+  width: 96px;
+  text-align: left;
 }
 
 .codeword-hero.sheet .skill .skill-desc {
