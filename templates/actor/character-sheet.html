@@ -154,6 +154,7 @@
         <div class="list-row">
           <input type="text" name="system.items.{{index}}.name" value="{{item.name}}" placeholder="Item" />
           <textarea name="system.items.{{index}}.description" placeholder="Description" rows="2">{{item.description}}</textarea>
+          <button type="button" class="item-delete" data-index="{{index}}" title="Delete item">×</button>
         </div>
       {{/each}}
     </div>

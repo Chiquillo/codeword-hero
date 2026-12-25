@@ -346,6 +346,25 @@
   line-height: 1.35;
 }
 
+.codeword-hero.sheet .list-row .item-delete {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.codeword-hero.sheet .list-row .item-delete:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
 .codeword-hero.sheet .notes textarea {
   width: 100%;
   background: #ffffff;

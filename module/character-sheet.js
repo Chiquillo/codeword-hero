@@ -219,6 +219,7 @@ class CodewordHeroSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
     html.find(".roll-attack").on("click", this._onRoll.bind(this));
+    html.find(".item-delete").on("click", this._onDeleteItem.bind(this));
     html.on("change", LIST_SELECTOR, this._onListChange.bind(this));
   }
 
@@ -288,6 +289,17 @@ class CodewordHeroSheet extends ActorSheet {
       console.error("Codeword: Hero — could not save the list fields", error);
       ui.notifications.error("Codeword: Hero — could not save that field. See the console for details.");
     }
+  }
+
+  async _onDeleteItem(event) {
+    event.preventDefault();
+    const index = Number(event.currentTarget.dataset.index);
+    const items = (this.actor.system.items || []).filter(function (entry, position) {
+      return position !== index;
+    });
+    const removed = (this.actor.system.items || [])[index];
+    await this.actor.update({ "system.items": items });
+    ui.notifications.info((removed && removed.name ? removed.name : "Item") + " removed from " + this.actor.name + ".");
   }
 
   async _onSubmit(event, options = {}) {
