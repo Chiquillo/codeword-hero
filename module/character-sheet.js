@@ -22,7 +22,12 @@ function rollDie(sides) {
   while (faces[faces.length - 1] === sides && faces.length < 40) {
     faces.push(1 + Math.floor(Math.random() * sides));
   }
-  return faces.reduce(function (sum, face) { return sum + face; }, 0);
+  return {
+    sides: sides,
+    faces: faces,
+    total: faces.reduce(function (sum, face) { return sum + face; }, 0),
+    surges: faces.length - 1
+  };
 }
 
 function rollAttribute(die, modifier, halve) {
