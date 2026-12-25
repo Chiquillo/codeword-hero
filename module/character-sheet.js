@@ -167,6 +167,9 @@ function normalizeSystem(system) {
   });
 
   if (!Array.isArray(source.items)) source.items = [];
+  if (!source.currency) source.currency = { type: "Ether", amount: "" };
+  if (!source.currency.type) source.currency.type = "Ether";
+  if (source.currency.amount === undefined || source.currency.amount === null) source.currency.amount = "";
   if (!source.hp) source.hp = { value: 0, temp: 0, amulet: 0 };
   if (!source.mana) source.mana = { value: 0, reserve: 0, amulet: 0 };
   if (source.mana.amulet === undefined) source.mana.amulet = 0;

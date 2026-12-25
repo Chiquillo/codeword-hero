@@ -218,6 +218,21 @@
   padding-top: 6px;
 }
 
+.codeword-hero.sheet .adjust select,
+.codeword-hero.sheet .adjust input[type="text"] {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #111111;
+  font-size: 11px;
+  padding: 1px 2px;
+}
+
+.codeword-hero.sheet .adjust input[type="text"] {
+  width: 64px;
+  text-align: right;
+}
+
 .codeword-hero.sheet h3 {
   margin: 10px 0 6px;
   padding-bottom: 3px;

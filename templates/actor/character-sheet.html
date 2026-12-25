@@ -79,6 +79,15 @@
     <label>Armor <input type="number" name="system.armor" value="{{system.armor}}" data-dtype="Number" /></label>
     <label>Amulet HP <input type="number" name="system.hp.amulet" value="{{system.hp.amulet}}" data-dtype="Number" /></label>
     <label>Amulet Mana <input type="number" name="system.mana.amulet" value="{{system.mana.amulet}}" data-dtype="Number" /></label>
+    <label>Currency
+      <select name="system.currency.type">
+        <option value="Ether" {{#if (eq system.currency.type "Ether")}}selected{{/if}}>Ether</option>
+        <option value="Gold" {{#if (eq system.currency.type "Gold")}}selected{{/if}}>Gold</option>
+        <option value="Credits" {{#if (eq system.currency.type "Credits")}}selected{{/if}}>Credits</option>
+        <option value="Gems" {{#if (eq system.currency.type "Gems")}}selected{{/if}}>Gems</option>
+      </select>
+      <input type="text" name="system.currency.amount" value="{{system.currency.amount}}" placeholder="Amount" />
+    </label>
     <div class="status-row">
       <label class="toggle" title="A hero becomes Vulnerable when HP reaches 0. If a hero reaches 0 HP while Vulnerable, the hero dies. A hero can choose to surrender at any point while Vulnerable to avoid dying. Heroes can be healed while vulnerable but are unable to recover from being Vulnerable until they rest."><input type="checkbox" name="system.vulnerable" {{checked system.vulnerable}} /> Vulnerable</label>
       <label class="toggle" title="Characters that are stunned have their movement reduced to 10 and their DA reduced to half, rounded down."><input type="checkbox" name="system.statuses.stunned" {{checked system.statuses.stunned}} /> Stunned</label>
