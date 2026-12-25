@@ -317,6 +317,7 @@ class CodewordHeroSheet extends ActorSheet {
     if (!source || !source.type || !this.actor.isOwner) return super._onDropItem(event, item);
     const system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
     const data = source.system || {};
+    let placed = "";
 
     if (source.type === "skill") {
       const slot = system.skills.find(function (entry) { return !entry.name; });
@@ -329,6 +330,7 @@ class CodewordHeroSheet extends ActorSheet {
       slot.mana = Number(data.mana) || 0;
       slot.range = data.range || "";
       slot.description = data.description || "";
+      placed = slot.slot;
     } else if (source.type === "passive") {
       const row = system.passives.find(function (entry) { return !entry.name; });
       if (!row) {
@@ -337,6 +339,7 @@ class CodewordHeroSheet extends ActorSheet {
       }
       row.name = source.name;
       row.description = data.description || "";
+      placed = "the Level " + row.level + " passive row";
     } else if (source.type === "racial_bonus") {
       const row = system.racial_bonuses.find(function (entry) { return !entry.name; });
       if (!row) {
@@ -345,12 +348,14 @@ class CodewordHeroSheet extends ActorSheet {
       }
       row.name = source.name;
       row.description = data.description || "";
+      placed = "the Level " + row.level + " racial bonus row";
     } else {
       system.items.push({ name: source.name, description: data.description || "" });
+      placed = "the Items list";
     }
 
     await this.actor.update({ system: system });
-    ui.notifications.info(source.name + " added to " + this.actor.name + ".");
+    ui.notifications.info(source.name + " → " + placed + " on " + this.actor.name + ".");
     return true;
   }
 
