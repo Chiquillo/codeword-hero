@@ -432,7 +432,8 @@ class CodewordHeroSheet extends ActorSheet {
     if (!kind || !this.actor.isOwner) return super._onDropItem(event, item);
 
     const system = normalizeSystem(foundry.utils.deepClone(this.actor.system));
-    const data = source.system || {};
+    const flag = (source.flags && source.flags[SYSTEM_ID]) || {};
+    const data = flag.data || source.system || {};
     const target = this._dropIndex(event, kind);
     let placed = "";
 
