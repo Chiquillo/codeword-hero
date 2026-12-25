@@ -115,7 +115,7 @@
             </label>
             <label>Range <input type="text" name="system.skills.{{skill.index}}.range" value="{{skill.range}}" placeholder="Range" /></label>
           </div>
-          <input type="text" class="skill-desc" name="system.skills.{{skill.index}}.description" value="{{skill.description}}" placeholder="Description" />
+          <textarea class="skill-desc" name="system.skills.{{skill.index}}.description" placeholder="Description" rows="2">{{skill.description}}</textarea>
         </div>
       {{/each}}
     </div>
@@ -128,7 +128,7 @@
         <div class="list-row">
           <span class="level">Level {{passive.level}}</span>
           <input type="text" name="system.passives.{{index}}.name" value="{{passive.name}}" placeholder="Passive" />
-          <input type="text" name="system.passives.{{index}}.description" value="{{passive.description}}" placeholder="Description" />
+          <textarea name="system.passives.{{index}}.description" placeholder="Description" rows="2">{{passive.description}}</textarea>
         </div>
       {{/each}}
     </div>
@@ -138,7 +138,7 @@
         <div class="list-row">
           <span class="level">Level {{bonus.level}}</span>
           <input type="text" name="system.racial_bonuses.{{index}}.name" value="{{bonus.name}}" placeholder="Bonus" />
-          <input type="text" name="system.racial_bonuses.{{index}}.description" value="{{bonus.description}}" placeholder="Description" />
+          <textarea name="system.racial_bonuses.{{index}}.description" placeholder="Description" rows="2">{{bonus.description}}</textarea>
         </div>
       {{/each}}
 
@@ -146,7 +146,7 @@
       {{#each system.items as |item index|}}
         <div class="list-row">
           <input type="text" name="system.items.{{index}}.name" value="{{item.name}}" placeholder="Item" />
-          <input type="text" name="system.items.{{index}}.description" value="{{item.description}}" placeholder="Description" />
+          <textarea name="system.items.{{index}}.description" placeholder="Description" rows="2">{{item.description}}</textarea>
         </div>
       {{/each}}
     </div>

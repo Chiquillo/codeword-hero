@@ -285,7 +285,12 @@
 
 .codeword-hero.sheet .skill .skill-desc {
   width: 100%;
+  min-height: 34px;
   margin-top: 4px;
+  padding: 3px 4px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.35;
 }
 
 .codeword-hero.sheet .lists {
@@ -296,7 +301,7 @@
 
 .codeword-hero.sheet .list-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
   margin-bottom: 3px;
 }
@@ -309,13 +314,22 @@
   color: #6b7280;
 }
 
-.codeword-hero.sheet .list-row input {
+.codeword-hero.sheet .list-row input,
+.codeword-hero.sheet .list-row textarea {
   flex: 1;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 4px;
   color: #111111;
   font-size: 12px;
+}
+
+.codeword-hero.sheet .list-row textarea {
+  min-height: 30px;
+  padding: 3px 4px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.35;
 }
 
 .codeword-hero.sheet .notes textarea {
